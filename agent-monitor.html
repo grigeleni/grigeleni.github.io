@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQGB65PWVB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DQGB65PWVB');</script>
+<title>Eleni Grigoriou · Agent monitoring</title>
+<meta name="description" content="How my job-fit agent performs in production: runs, failures, speed, agreement with my own decisions and scheduled job health.">
+<link rel="canonical" href="https://grigeleni.github.io/agent-monitor.html">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--text:#26324a;--muted:#667085;--line:#ebe4d7;--soft:#f5f1e8;--bg:#fbf8f2;--card:#fffdf9;--accent:#2B3A55;--rose:#c9677c;--powder:#A9C6EA}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Karla,system-ui,sans-serif}
+a{color:var(--accent);text-decoration-color:var(--powder);text-underline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(251,248,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.bar .me{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--text);text-decoration:none;white-space:nowrap}
+.bar .me img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.bar nav a{color:var(--muted);font-size:.9rem;padding:6px 10px;border-radius:8px;text-decoration:none;white-space:nowrap}
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--rose);margin:48px 0 8px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:2.2rem;line-height:1.15;margin:0 0 12px}
+h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.2rem;margin:0 0 12px}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;margin:4px 0 22px}
+.live i{width:9px;height:9px;border-radius:50%;background:#e3b04b;box-shadow:0 0 0 4px #e3b04b33}
+.live span{color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.tile small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tile b{display:block;font-family:Fraunces,Georgia,serif;font-size:1.8rem;font-weight:600;line-height:1.25;margin-top:4px}
+.tile span{font-size:.8rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px} .grid>*{min-width:0} .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px} .full{grid-column:1/-1}
+svg{display:block;width:100%;height:auto;max-height:200px;overflow:visible}
+svg rect.ok{fill:#86A9D6} svg rect.err{fill:#c9677c} svg .b:hover rect.ok{fill:#2B3A55}
+svg text{font:10px Karla,sans-serif;fill:var(--muted)}
+.legend{display:flex;gap:16px;font-size:.82rem;color:var(--muted);margin:0 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.mrow{display:grid;grid-template-columns:90px 1fr 44px;gap:4px 10px;align-items:center;font-size:.9rem;margin-bottom:12px}
+.mrow small{grid-column:2/-1;color:var(--muted);font-size:.8rem}
+.mtrack{height:8px;border-radius:5px;background:#f1ece2} .mtrack div{height:100%;border-radius:5px;background:var(--accent)} .mrow b{text-align:right}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
+.duo b{display:block;font-family:Fraunces,Georgia,serif;font-size:1.6rem;font-weight:600} .duo span{font-size:.82rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.88rem} th{text-align:left;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:0 8px 8px 0}
+td{padding:8px 8px 8px 0;border-top:1px solid var(--line);vertical-align:top}
+.pill{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.pill.ok{background:#e3f2ea;color:#2e6b4c} .pill.watch{background:#fbeccd;color:#7a5a12} .pill.none{background:var(--soft);color:var(--muted)}
+.muted{color:var(--muted)} .note{font-size:.84rem;color:var(--muted);margin:10px 0 0} ul{margin:0;padding-left:20px} li{margin-bottom:5px}
+.scroll{overflow-x:auto}
+footer{color:var(--muted);font-size:.85rem;padding:28px 0 40px}
+@media (max-width:700px){.tiles{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}h1{font-size:1.8rem}.bar nav a.hide-m{display:none}table{min-width:520px}}
+</style></head><body>
+<div class="bar"><div class="wrap"><a class="me" href="index.html"><img src="photo.jpg" alt="">Eleni Grigoriou</a>
+<nav><a href="agents.html">Agents</a><a href="portfolio.html" class="hide-m">Portfolio</a><a href="index.html">CV</a></nav></div></div>
+<main class="wrap">
+<p class="eyebrow">Live side project</p>
+<h1>Watching my job-fit agent in production</h1>
+<p>An agent that passes its evals once can still break later: a model update, a slow day, a prompt change that shifts its judgement. Every run of my <a href="https://github.com/grigeleni/job-fit-agent">job-fit agent</a> writes one line to a log, and this page is rebuilt from that log every morning, together with the health of the scheduled jobs around it.</p>
+<p class="live"><i></i><b>1 check needs attention</b><span>· rebuilt Tuesday 01 December 2026, 20:37</span></p>
+<div class="tiles">
+  <div class="tile"><small>Runs, 30 days</small><b>115</b><span>0 real ads, the rest evals</span></div>
+  <div class="tile"><small>Finished OK</small><b>100%</b><span>0 failed</span></div>
+  <div class="tile"><small>Time per run</small><b>17 s</b><span>slowest 5%: 23 s</span></div>
+  <div class="tile"><small>Agrees with me</small><b>86%</b><span>on ads it never saw</span></div>
+</div>
+<div class="grid">
+  <div class="card full"><h2>Runs per day</h2>
+    <div class="legend"><span><i style="background:#86A9D6"></i>Finished OK</span><span><i style="background:#c9677c"></i>Failed</span></div>
+    <svg viewBox="0 0 536 132" role="img" aria-label="Runs per day, last 30 days"><line x1="0" x2="536" y1="110" y2="110" stroke="#d9d2c4"/><g class="b"><title>Mon 02.11: no runs</title><rect x="0" y="0" width="14" height="114" fill="transparent"/><text x="7.0" y="126" text-anchor="middle">02.11</text></g><g class="b"><title>Tue 03.11: no runs</title><rect x="18" y="0" width="14" height="114" fill="transparent"/></g><g class="b"><title>Wed 04.11: no runs</title><rect x="36" y="0" width="14" height="114" fill="transparent"/></g><g class="b"><title>Thu 05.11: no runs</title><rect x="54" y="0" width="14" height="114" fill="transparent"/></g><g class="b"><title>Fri 06.11: no runs</title><rect x="72" y="0" width="14" height="114" fill="transparent"/></g><g class="b"><title>Sat 07.11: no runs</title><rect x="90" y="0" width="14" height="114" fill="transparent"/></g><g class="b"><title>Sun 08.11: no runs</title><rect x="108" y="0" width="14" height="114" fill="transparent"/></g><g class="b"><title>Mon 09.11: no runs</title><rect x="126" y="0" width="14" height="114" fill="transparent"/><text x="133.0" y="126" text-anchor="middle">09.11</text></g><g class="b"><title>Tue 10.11: no runs</title><rect x="144" y="0" width="14" height="114" fill="transparent"/></g><g class="b"><title>Wed 11.11: no runs</title><rect x="162" y="0" width="14" height="114" fill="transparent"/></g><g class="b"><title>Thu 12.11: no runs</title><rect x="180" y="0" width="14" height="114" fill="transparent"/></g><g class="b"><title>Fri 13.11: no runs</title><rect x="198" y="0" width="14" height="114" fill="transparent"/></g><g class="b"><title>Sat 14.11: no runs</title><rect x="216" y="0" width="14" height="114" fill="transparent"/></g><g class="b"><title>Sun 15.11: no runs</title><rect x="234" y="0" width="14" height="114" fill="transparent"/></g><g class="b"><title>Mon 16.11: no runs</title><rect x="252" y="0" width="14" height="114" fill="transparent"/><text x="259.0" y="126" text-anchor="middle">16.11</text></g><g class="b"><title>Tue 17.11: no runs</title><rect x="270" y="0" width="14" height="114" fill="transparent"/></g><g class="b"><title>Wed 18.11: no runs</title><rect x="288" y="0" width="14" height="114" fill="transparent"/></g><g class="b"><title>Thu 19.11: no runs</title><rect x="306" y="0" width="14" height="114" fill="transparent"/></g><g class="b"><title>Fri 20.11: no runs</title><rect x="324" y="0" width="14" height="114" fill="transparent"/></g><g class="b"><title>Sat 21.11: no runs</title><rect x="342" y="0" width="14" height="114" fill="transparent"/></g><g class="b"><title>Sun 22.11: no runs</title><rect x="360" y="0" width="14" height="114" fill="transparent"/></g><g class="b"><title>Mon 23.11: no runs</title><rect x="378" y="0" width="14" height="114" fill="transparent"/><text x="385.0" y="126" text-anchor="middle">23.11</text></g><g class="b"><title>Tue 24.11: no runs</title><rect x="396" y="0" width="14" height="114" fill="transparent"/></g><g class="b"><title>Wed 25.11: no runs</title><rect x="414" y="0" width="14" height="114" fill="transparent"/></g><g class="b"><title>Thu 26.11: no runs</title><rect x="432" y="0" width="14" height="114" fill="transparent"/></g><g class="b"><title>Fri 27.11: no runs</title><rect x="450" y="0" width="14" height="114" fill="transparent"/></g><g class="b"><title>Sat 28.11: no runs</title><rect x="468" y="0" width="14" height="114" fill="transparent"/></g><g class="b"><title>Sun 29.11: no runs</title><rect x="486" y="0" width="14" height="114" fill="transparent"/></g><g class="b"><title>Mon 30.11: no runs</title><rect x="504" y="0" width="14" height="114" fill="transparent"/><text x="511.0" y="126" text-anchor="middle">30.11</text></g><g class="b"><title>Tue 01.12: 115 ok, 0 failed</title><rect x="522" y="0" width="14" height="114" fill="transparent"/><rect class="ok" x="522" y="0" width="14" height="110" rx="3"/></g></svg>
+    <p class="note">It runs on a Claude subscription, so nothing is billed per run. Cost per run is logged from 1 December. Times before 1 December are estimated from when each result was saved.</p></div>
+  <div class="card"><h2>Quality by prompt version</h2><div class="mrow"><span>Prompt v1</span><div class="mtrack"><div style="width:81%"></div></div><b>81%</b><small>21 unseen ads · 4 good jobs missed · 0 poor fits applied to</small></div><div class="mrow"><span>Prompt v2</span><div class="mtrack"></div><b>n/a</b><small>Only run on the tuning half (81%), so not comparable</small></div><div class="mrow"><span>Prompt v3</span><div class="mtrack"><div style="width:86%"></div></div><b>86%</b><small>21 unseen ads · 0 good jobs missed · 3 poor fits applied to</small></div>
+    <p class="note">Each prompt version is scored on the same held-out half of my labelled ads.</p></div>
+  <div class="card"><h2>Drift check: how often it says apply</h2>
+    <div class="duo"><div><b>49%</b><span>the agent</span></div><div><b>38%</b><span>me, same ads</span></div></div>
+    <p class="note">Based on eval runs of the current prompt. A large gap means the agent's judgement has moved away from mine.</p></div>
+  <div class="card full"><h2>Checks</h2><div class="scroll"><table><thead><tr><th>Check</th><th>Target</th><th>Now</th><th></th></tr></thead><tbody><tr><td>Runs that finish with a valid result</td><td>95% or more</td><td>100%</td><td><span class="pill ok">OK</span></td></tr><tr><td>Slowest 5% of runs</td><td>under 120 s</td><td>23 s</td><td><span class="pill ok">OK</span></td></tr><tr><td>Same apply or skip decision as mine, on ads it never saw</td><td>80% or more</td><td>86% (v3)</td><td><span class="pill ok">OK</span></td></tr><tr><td>Good jobs it would have skipped, same ads</td><td>0</td><td>0</td><td><span class="pill ok">OK</span></td></tr><tr><td>Apply rate close to mine (drift)</td><td>within 15 points</td><td>49% vs 38%</td><td><span class="pill ok">OK</span></td></tr><tr><td>Job search page ran on schedule</td><td>daily 08:30</td><td>ok</td><td><span class="pill ok">OK</span></td></tr><tr><td>Site traffic report ran on schedule</td><td>daily 06:15</td><td>failed</td><td><span class="pill watch">Watch</span></td></tr></tbody></table></div></div>
+  <div class="card full"><h2>Scheduled jobs</h2><div class="scroll"><table><thead><tr><th>Job</th><th>Runs on</th><th>Schedule</th><th>Last run</th><th>Status</th></tr></thead><tbody><tr><td>Job search page</td><td>Mac, launchd</td><td>daily 08:30</td><td>01.12 16:18</td><td><span class="pill ok">ok</span></td></tr><tr><td>Site traffic report</td><td>GitHub Actions</td><td>daily 06:15</td><td>01.12 20:10</td><td><span class="pill watch">failed</span></td></tr></tbody></table></div></div>
+  <div class="card full"><h2>How it works</h2><ul>
+    <li><b>One log line per run.</b> Time, status, failure kind, duration, turns, tokens and the decision. Never the ad, the company or the role.</li>
+    <li><b>Labelled runs measure quality.</b> When the agent screens an ad I already decided on, the log records whether it agreed with me.</li>
+    <li><b>Failures are grouped by kind,</b> such as timeout, login, rate limit or invalid output, because each needs a different fix.</li>
+    <li><b>The monitor cannot crash on a bad source.</b> A job it cannot check shows as "No data", never as OK.</li>
+    <li><b>Aggregates only.</b> The page is built from counts and rates, and a leak check refuses to publish it if any company name from my tracker appears.</li>
+  </ul></div>
+</div>
+<footer>Eleni Grigoriou · Geneva, Switzerland · <a href="agents.html">How I build agents</a> · <a href="https://github.com/grigeleni/job-fit-agent">Code on GitHub</a></footer>
+</main></body></html>
