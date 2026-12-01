@@ -155,6 +155,32 @@ footer{color:var(--muted);font-size:.85rem;padding-bottom:40px}
   figcaption{position:sticky;left:0;max-width:320px}
   .contact{padding:22px}
 }
+
+.fit{margin:18px 0 0;padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+.fit textarea{width:100%;font:inherit;font-size:.95rem;color:var(--text);background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 13px;resize:vertical;min-height:70px}
+.fit textarea:focus{outline:2px solid var(--powder);border-color:var(--powder)}
+.fitrow{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-top:10px;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.chips button{font:inherit;font-size:.8rem;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 10px;cursor:pointer}
+.chips button:hover{color:var(--text);border-color:var(--powder)}
+.go{font:inherit;font-weight:600;font-size:.92rem;color:#fff;background:var(--accent);border:0;border-radius:10px;padding:9px 18px;cursor:pointer}
+.go:hover{background:#1f2b42}
+#fitOut:empty{display:none}
+#fitOut{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.verdict{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.verdict b{font-family:Fraunces,Georgia,serif;font-size:1.2rem;font-weight:600}
+.verdict span{font-size:.88rem;color:var(--muted)}
+.meter{height:8px;border-radius:5px;background:#f1ece2;margin-bottom:14px;overflow:hidden}
+.meter div{height:100%;border-radius:5px;background:var(--accent);transition:width .5s ease}
+.fl{list-style:none;margin:0 0 10px;padding:0}
+.fl li{display:grid;grid-template-columns:22px 1fr;gap:6px;font-size:.9rem;margin-bottom:8px}
+.fl li i{font-style:normal;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;margin-top:2px}
+.fl .y i{background:var(--mint);color:#2e6b4c}.fl .p i{background:var(--butter);color:#7a6517}.fl .n i{background:#f6dde2;color:#9b3d52}
+.fl li b{font-weight:600}.fl li small{display:block;color:var(--muted);font-size:.84rem}
+.fitnote{font-size:.82rem;color:var(--muted);margin:12px 0 0}
+@media (max-width:640px){.fitrow{flex-direction:column}.go{width:100%}}
+.work-note{margin-top:52px;padding:16px 18px;border-radius:var(--radius);background:#f0f5fc;border:1px solid #dfe8f5}
+.work-note p{margin:4px 0 0;font-size:.95rem;color:#2d3746}
 </style>
 </head>
 <body>
@@ -187,7 +213,50 @@ footer{color:var(--muted);font-size:.85rem;padding-bottom:40px}
   <p class="note">The data itself is confidential, so this page shows how the agents work, not what they report. No deal, client or company figure appears here.</p>
 </section>
 
-<section id="problem">
+<section id="fit">
+  <span class="num">Try it</span>
+  <h2>Is my profile right for your role?</h2>
+  <p>Type the keywords of your role, or paste the whole job ad. The page checks them against my CV and shows the evidence for each one, and what my CV does not show.</p>
+  <div class="fit">
+    <form id="fitForm" autocomplete="off">
+      <textarea id="fitIn" rows="3" placeholder="For example: product owner, B2B SaaS, healthcare, AI agents, French" aria-label="Keywords or job ad"></textarea>
+      <div class="fitrow">
+        <div class="chips" aria-label="Example keywords">
+          <button type="button">Product owner</button><button type="button">Roadmap</button><button type="button">B2B SaaS</button><button type="button">Healthcare</button><button type="button">AI agents</button><button type="button">Python</button><button type="button">Figma</button><button type="button">French</button>
+        </div>
+        <button type="submit" class="go">Check my fit</button>
+      </div>
+    </form>
+    <div id="fitOut" aria-live="polite"></div>
+    <p class="fitnote">A keyword check that runs in your browser. Nothing you type is stored or sent anywhere. For a full judgement of a job ad, I use the job-fit agent below.</p>
+  </div>
+</section>
+
+<section id="open">
+  <span class="num">Open it yourself</span>
+  <h2>Two projects you can open and run</h2>
+  <p>The company work below is confidential, so I rebuilt the same ideas on my own data, in the open.</p>
+  <div class="agents">
+    <div class="agent">
+      <span class="when">Code on GitHub · AI agent with evals</span>
+      <h3><a href="https://github.com/grigeleni/job-fit-agent" target="_blank" rel="noopener">Job-fit agent</a></h3>
+      <p>A Claude agent that reads a job ad, checks it against my CV and decides whether to apply. I measured it against about 50 of my own screening decisions, then tuned its decision rule on half of them and tested on the other half. It now agrees with me on 86% of unseen ads and no longer skips good jobs.</p>
+    </div>
+    <div class="agent">
+      <span class="when">Live page · rebuilt every morning</span>
+      <h3><a href="job-search.html">My job search, run like a product</a></h3>
+      <p>A script reads my private application tracker each morning and builds two pages: a private dashboard, and a public one where company names are removed before the page is written, with a leak check that refuses to publish if one slips through.</p>
+    </div>
+  </div>
+</section>
+
+
+<div class="work-note">
+  <span class="num">Built at work</span>
+  <p>Sections 01 to 06 describe agents I designed and built in my job at ORamaVR. The data belongs to the company, so I cannot share it. These sections show how the agents work, never what they report.</p>
+</div>
+
+<section id="problem" style="padding-top:24px">
   <span class="num">01 · The problem</span>
   <h2>Numbers everywhere, and always a week old</h2>
   <p>The sales pipeline was in HubSpot, social posts and campaigns were spread across LinkedIn, YouTube and HubSpot, and website traffic was in Google Analytics. Before each leadership update, someone opened every tool, exported what they needed and pasted it into slides. It took hours, the numbers were out of date by the time anyone read them, and two people pulling "the same" figure often got different answers.</p>
@@ -397,23 +466,7 @@ footer{color:var(--muted);font-size:.85rem;padding-bottom:40px}
   </ul>
 </section>
 
-<section id="open">
-  <span class="num">07 · Open it yourself</span>
-  <h2>Two projects you can open and run</h2>
-  <p>The work above is confidential, so I rebuilt the same ideas on my own data, in the open.</p>
-  <div class="agents">
-    <div class="agent">
-      <span class="when">Code on GitHub · AI agent with evals</span>
-      <h3><a href="https://github.com/grigeleni/job-fit-agent" target="_blank" rel="noopener">Job-fit agent</a></h3>
-      <p>A Claude agent that reads a job ad, checks it against my CV and decides whether to apply. I measured it against about 50 of my own screening decisions, then tuned its decision rule on half of them and tested on the other half. It now agrees with me on 86% of unseen ads and no longer skips good jobs.</p>
-    </div>
-    <div class="agent">
-      <span class="when">Live page · rebuilt every morning</span>
-      <h3><a href="job-search.html">My job search, run like a product</a></h3>
-      <p>A script reads my private application tracker each morning and builds two pages: a private dashboard, and a public one where company names are removed before the page is written, with a leak check that refuses to publish if one slips through.</p>
-    </div>
-  </div>
-</section>
+
 
 <div class="contact">
   <div><h2>Let's talk</h2><p>Happy to walk through the task instructions and the guardrails in more detail.</p></div>
@@ -428,5 +481,74 @@ footer{color:var(--muted);font-size:.85rem;padding-bottom:40px}
 
 <footer>Eleni Grigoriou · Geneva, Switzerland</footer>
 </main>
+<script>
+(()=>{
+const S=[
+["Product management",["product management","product manager","product owner","product lead","head of product","product director","product leader","pm","po"],"6+ years in product, now Senior Director of Product Management"],
+["Product strategy",["product strategy","product vision","strategy","strategic","vision"],"Set product vision and strategy for the simulation portfolio as VP of Product"],
+["Roadmap and prioritisation",["roadmap","roadmaps","roadmapping","prioritisation","prioritization","prioritize","prioritise","backlog","requirements","user stories"],"Turn client feedback and market research into roadmap priorities, owned the backlog"],
+["Agile delivery",["agile","scrum","kanban","sprint","sprints","jira","confluence","safe"],"Owned backlog, QA and user testing in an Agile/Scrum team, with Jira and Confluence"],
+["Team leadership",["leadership","people management","team lead","team leadership","line management","team management","manage a team","managing a team","lead a team","coaching","mentoring"],"Lead about 10 people through three team leads"],
+["Stakeholder management",["stakeholder","stakeholders","cross-functional","cross functional","alignment","communication"],"Connect the Geneva HQ with R&D in Greece, and work with sales, legal and engineering"],
+["B2B and enterprise",["b2b","enterprise","saas","customers","customer success","account management","clients"],"B2B software for hospitals, 5 major enterprise contracts led end to end"],
+["Healthcare and MedTech",["healthcare","health","medtech","medical","hospital","hospitals","clinical","life sciences","medical device","medical devices","pharma","surgical","digital health","healthtech"],"Training software for surgeons, used at 30+ institutions in 10 countries"],
+["Go-to-market and pricing",["go-to-market","go to market","gtm","launch","launches","pricing","monetisation","monetization","commercial"],"Led the go-to-market for the 2026 pricing launch"],
+["Sales, RFPs and contracts",["rfp","rfps","proposal","proposals","presales","pre-sales","sales","business development","negotiation","contracts","contract"],"Won 2 RFPs, negotiated an enterprise agreement with a global medical device company"],
+["Market research",["market research","competitor","competitors","competitive analysis","market analysis","customer discovery","discovery","insights"],"Market and competitor analysis with AI research tools, GA4, Google Trends and HubSpot"],
+["KPIs and analytics",["kpi","kpis","okr","okrs","metrics","analytics","data-driven","data driven","dashboard","dashboards","power bi","ga4","google analytics","reporting","data"],"KPI dashboards and OKR updates, a daily GA4 export automated in Python"],
+["AI and LLMs",["ai","genai","gen ai","generative ai","llm","llms","large language models","artificial intelligence","ai-powered","ai tools"],"Introduced AI agents for product operations and an AI-maintained knowledge base"],
+["AI agents and automation",["agent","agents","agentic","ai agents","mcp","claude","claude code","chatgpt","openai","codex","prompt","prompts","prompt engineering","evals","evaluation","automation","workflow automation"],"Built scheduled AI agents with MCP connectors, and a job-fit agent with evals"],
+["UX and product design",["ux","ui","ui/ux","user experience","design","product design","figma","wireframes","wireframing","prototype","prototyping","design system","design systems","adobe"],"Former UI/UX lead, owned the design system in Figma"],
+["User research",["user research","usability","user testing","customer interviews","interviews","user needs","user-centric","user centric"],"Ran user research and usability tests with clinicians and trainees"],
+["Technical background",["technical","engineering","software","software development","developer","developers","api","apis","rest","computer science","architecture","platform"],"Former developer, MSc in Computer Science, built REST APIs in .NET Core"],
+["Programming",["python","sql","javascript","typescript","c#","c++","java",".net","angular","git","unity","html","css"],"C#, C++, Java, Python, JavaScript, SQL, .NET Core, Angular"],
+["Cloud and data tools",["cloud","aws","docker","mysql","sql server","pandas","spark","hadoop","databases"],"Built cloud web apps, managed MySQL and SQL Server, used Docker, AWS and Pandas"],
+["XR, VR and 3D",["vr","ar","xr","virtual reality","augmented reality","mixed reality","3d","spatial","metaverse","visionos","immersive","simulation","simulations","training"],"6 years building VR training products in Unity"],
+["Releases and QA",["release","releases","release management","app store","google play","mobile","ios","delivery","qa","quality","testing"],"Managed releases on Google Play, the App Store and Meta Quest, cut delivery delays by 60%"],
+["Marketing",["marketing","hubspot","crm","google ads","linkedin ads","seo","website","content","campaigns","mailchimp","growth marketing"],"Run digital marketing and the company website, check the HubSpot pipeline daily"],
+["Legal and data protection",["gdpr","nda","ndas","dpa","data protection","privacy","legal"],"Worked with legal on NDAs, data processing agreements and in-app notices"],
+["Partners and channels",["partner","partners","partnership","partnerships","reseller","resellers","channel","ecosystem","multi-tenant"],"Designed the partner and reseller model with multi-tenant administration"],
+["Self-serve and PLG",["self-serve","self serve","plg","product-led","product led","freemium","subscription","subscriptions","e-commerce","ecommerce","checkout","growth","conversion"],"Designed two self-serve stores, from free sign-up to paid subscription"],
+["Research",["research papers","publications","published","academic","scientific","phd","r&d"],"MSc in Extended Reality, first author on arXiv, co-author in IEEE CG&A"],
+["Seniority",["senior","director","vp","vice president","head of","executive","leader"],"Senior Director, previously VP of Product Management"],
+["Location",["geneva","genève","geneve","switzerland","swiss","suisse","romandie","hybrid","on-site","onsite"],"Based in Geneva since 2023, Swiss B permit"],
+["English",["english"],"C2, my working language"],
+["Greek",["greek"],"Native"],
+["German",["german","deutsch"],"B1, everyday conversation, not yet business level","p"],
+["French",["french","français","francais"],"Learning, I understand everyday speech, not yet a working language","p"]
+];
+const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rx=k=>new RegExp("(^|[^a-z0-9+#])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"($|[^a-z0-9+#])","i");
+const R=S.map(([n,ks,ev,lv])=>({n,ev,lv:lv||"y",k:ks.map(k=>[k.length,rx(k)])}));
+const score=(e,t)=>Math.max(0,...e.k.filter(([,r])=>r.test(t)).map(([l])=>l));
+const hit=t=>R.map(e=>[score(e,t),e]).filter(([s])=>s).sort((a,b)=>b[0]-a[0]).map(([,e])=>e);
+const $=id=>document.getElementById(id), inp=$("fitIn"), out=$("fitOut");
+document.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{const v=inp.value.trim();inp.value=v?(v.replace(/[,\s]+$/,"")+", "+b.textContent):b.textContent;inp.focus();});
+inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&inp.value.length<200){e.preventDefault();$("fitForm").requestSubmit();}});
+const row=(cls,mark,title,sub)=>`<li class="${cls}"><i>${mark}</i><span><b>${esc(title)}</b><small>${esc(sub)}</small></span></li>`;
+const show=(pct,head,note,rows)=>{out.innerHTML=`<div class="verdict"><b>${head}</b><span>${note}</span></div><div class="meter"><div style="width:0"></div></div><ul class="fl">${rows.join("")}</ul>`;requestAnimationFrame(()=>out.querySelector(".meter div").style.width=pct+"%");};
+$("fitForm").onsubmit=e=>{
+  e.preventDefault();const t=inp.value.trim();if(!t){out.innerHTML="";return;}
+  const terms=t.split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean);
+  const adMode=t.length>200||terms.length>15;
+  if(adMode){
+    const found=hit(t);const y=found.filter(f=>f.lv==="y"),p=found.filter(f=>f.lv==="p");
+    if(!found.length){show(0,"No overlap found","None of the skills on my CV appear in this text.",[]);return;}
+    const pct=Math.min(100,Math.round(100*y.length/14));
+    const head=y.length>=12?"Strong match":y.length>=7?"Good match":"Partial match";
+    show(pct,head,`${y.length} areas of this ad are covered by my CV${p.length?", "+p.length+" to check":""}`,
+      [...y.map(f=>row("y","✓",f.n,f.ev)),...p.map(f=>row("p","~",f.n,f.ev))]);
+    return;
+  }
+  const res=terms.map(term=>{const h=hit(term);const best=h[0];return{term,f:best};});
+  const y=res.filter(r=>r.f&&r.f.lv==="y"),p=res.filter(r=>r.f&&r.f.lv==="p"),n=res.filter(r=>!r.f);
+  const pct=Math.round(100*(y.length+.5*p.length)/res.length);
+  const head=pct>=80?"Strong match":pct>=55?"Good match":"Partial match";
+  show(pct,head,`${y.length} of ${res.length} keywords covered${p.length?", "+p.length+" partly":""}`,
+    [...y.map(r=>row("y","✓",r.term,r.f.ev)),...p.map(r=>row("p","~",r.term,r.f.ev)),
+     ...n.map(r=>row("n","–",r.term,"Not something my CV shows. If it matters for the role, ask me."))]);
+};
+})();
+</script>
 </body>
 </html>
