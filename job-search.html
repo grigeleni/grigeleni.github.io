@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQGB65PWVB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DQGB65PWVB');</script>
+<title>Eleni Grigoriou · Job search, built like a product</title>
+<meta name="description" content="A live, anonymised view of my job search, rebuilt every morning from a private tracker by the same pattern as my reporting agents.">
+<link rel="canonical" href="https://grigeleni.github.io/job-search.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M16 17 28 23 16 29 4 23z%27 fill=%27%2386A9D6%27/%3E%3Cpath d=%27M16 13 28 19 16 25 4 19z%27 fill=%27%239FD0B7%27/%3E%3Cpath d=%27M16 9 28 15 16 21 4 15z%27 fill=%27%23E48C9D%27/%3E%3Cpath d=%27M16 5 28 11 16 17 4 11z%27 fill=%27%23F6E7A1%27 stroke=%27%232B3A55%27 stroke-width=%271%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Karla:wght@400;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--text:#26324a;--muted:#667085;--line:#ebe4d7;--soft:#f5f1e8;--bg:#fbf8f2;--card:#fffdf9;--accent:#2B3A55;--rose:#c9677c;--powder:#A9C6EA;--mint:#C8E6D6;--blush:#F2A7B5;--butter:#F6E7A1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Karla,system-ui,sans-serif}
+a{color:var(--accent);text-decoration-color:var(--powder);text-underline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(251,248,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.bar .me{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--text);text-decoration:none}
+.bar .me img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.bar nav a{color:var(--muted);font-size:.9rem;padding:6px 10px;border-radius:8px;text-decoration:none}
+.bar nav a:hover{background:var(--soft);color:var(--text)}
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--rose);margin:48px 0 8px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:2.2rem;line-height:1.15;margin:0 0 12px}
+h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.2rem;margin:0 0 12px}
+.lead{font-size:1.08rem;margin:0 0 10px}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:.84rem;color:var(--muted);margin:4px 0 22px}
+.live i{width:8px;height:8px;border-radius:50%;background:#8cc5a6;box-shadow:0 0 0 4px #e3f2ea}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.tile small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tile b{display:block;font-family:Fraunces,Georgia,serif;font-size:1.9rem;font-weight:600;line-height:1.2;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card.full{grid-column:1/-1}
+svg{display:block;width:100%;height:auto;max-height:240px;overflow:visible}
+svg path{fill:#86A9D6} svg .bar:hover path{fill:#2B3A55}
+svg .v{font:700 12px Karla,sans-serif;fill:var(--text)} svg .t{font:12px Karla,sans-serif;fill:var(--muted)}
+.mrow{display:grid;grid-template-columns:150px 1fr 24px;gap:8px;align-items:center;font-size:.88rem;margin-bottom:7px}
+.mtrack{height:8px;border-radius:5px;background:#f1ece2} .mtrack div{height:100%;border-radius:5px;background:var(--accent)}
+.mrow b{text-align:right}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 8px 8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid #f3eee5} td.num{font-variant-numeric:tabular-nums;color:var(--muted)}
+.st{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:999px}
+.st-open{background:#eaf1fb;color:#3d5f8f} .st-closed{background:#f1ece2;color:var(--muted)}
+.st-interview,.st-offer{background:#e3f2ea;color:#2f6a4c}
+.scroll{max-height:420px;overflow:auto}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:10px;margin:6px 0 14px}
+.flow div{padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:.88rem}
+.flow div b{display:block} .flow .arr{border:0;background:none;padding:0;color:var(--rose);font-size:1.2rem}
+.flow .pub{background:#f2f8f4;border-color:#cfe6d9} .flow .priv{background:repeating-linear-gradient(-45deg,#fff 0 10px,#f7f2e8 10px 20px)}
+.hand{font-family:"Dancing Script",cursive;color:var(--rose);font-size:1.2rem}
+ul.rules{margin:0;padding-left:20px} ul.rules li{margin-bottom:5px}
+footer{color:var(--muted);font-size:.85rem;padding:28px 0 40px}
+@media (max-width:700px){.tiles{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow .arr{transform:rotate(90deg);text-align:center}.mrow{grid-template-columns:120px 1fr 24px}h1{font-size:1.8rem}.bar nav a.hide-m{display:none}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <a class="me" href="index.html"><img src="photo.jpg" alt="">Eleni Grigoriou</a>
+  <nav><a href="agents.html" class="hide-m">Agents</a><a href="portfolio.html">Portfolio</a><a href="index.html">CV</a></nav>
+</div></div>
+<main class="wrap">
+  <p class="eyebrow">Live side project</p>
+  <h1>My job search, run like a product</h1>
+  <p class="lead">I track every application in a private spreadsheet. Every morning a small script reads it and builds two pages: a private dashboard with every detail, and this public one, where company names and exact dates are removed before the page is even written.</p>
+  <p class="live"><i></i>Rebuilt Tuesday 01 December 2026</p>
+
+  <div class="tiles">
+    <div class="tile"><small>Applications</small><b>24</b></div>
+    <div class="tile"><small>Weeks active</small><b>3</b></div>
+    <div class="tile"><small>Still open</small><b>20</b></div>
+    <div class="tile"><small>Role families</small><b>8</b></div>
+  </div>
+
+  <div class="grid">
+    <div class="card full"><h2>Applications per week</h2><svg viewBox="0 -14 190 178" role="img" aria-label="Applications per week"><line x1="0" x2="190" y1="140" y2="140" stroke="#d9d2c4"/><g class="bar"><title>Week of 16.11.2026: 9 applications</title><rect x="0" y="-14" width="54" height="178" fill="transparent"/><path d="M0 140 V29 q0 -4 4 -4 H50 q4 0 4 4 V140 Z"/><text x="27.0" y="19" text-anchor="middle" class="v">9</text><text x="27.0" y="158" text-anchor="middle" class="t">16.11</text></g><g class="bar"><title>Week of 23.11.2026: 11 applications</title><rect x="68" y="-14" width="54" height="178" fill="transparent"/><path d="M68 140 V4 q0 -4 4 -4 H118 q4 0 4 4 V140 Z"/><text x="95.0" y="-6" text-anchor="middle" class="v">11</text><text x="95.0" y="158" text-anchor="middle" class="t">23.11</text></g><g class="bar"><title>Week of 30.11.2026: 4 applications</title><rect x="136" y="-14" width="54" height="178" fill="transparent"/><path d="M136 140 V93 q0 -4 4 -4 H186 q4 0 4 4 V140 Z"/><text x="163.0" y="83" text-anchor="middle" class="v">4</text><text x="163.0" y="158" text-anchor="middle" class="t">30.11</text></g></svg></div>
+    <div class="card"><h2>By role family</h2><div class="mrow"><span>AI and agents</span><div class="mtrack"><div style="width:100%"></div></div><b>6</b></div><div class="mrow"><span>Product management</span><div class="mtrack"><div style="width:100%"></div></div><b>6</b></div><div class="mrow"><span>Design</span><div class="mtrack"><div style="width:67%"></div></div><b>4</b></div><div class="mrow"><span>Project and delivery</span><div class="mtrack"><div style="width:33%"></div></div><b>2</b></div><div class="mrow"><span>Data and reporting</span><div class="mtrack"><div style="width:33%"></div></div><b>2</b></div><div class="mrow"><span>Content</span><div class="mtrack"><div style="width:33%"></div></div><b>2</b></div><div class="mrow"><span>Digital innovation</span><div class="mtrack"><div style="width:17%"></div></div><b>1</b></div><div class="mrow"><span>Client facing</span><div class="mtrack"><div style="width:17%"></div></div><b>1</b></div></div>
+    <div class="card"><h2>By sector</h2><div class="mrow"><span>Via a recruiter or job platform</span><div class="mtrack"><div style="width:100%"></div></div><b>8</b></div><div class="mrow"><span>Technology</span><div class="mtrack"><div style="width:100%"></div></div><b>8</b></div><div class="mrow"><span>Finance</span><div class="mtrack"><div style="width:38%"></div></div><b>3</b></div><div class="mrow"><span>Consumer</span><div class="mtrack"><div style="width:25%"></div></div><b>2</b></div><div class="mrow"><span>Services</span><div class="mtrack"><div style="width:12%"></div></div><b>1</b></div><div class="mrow"><span>Energy and commodities</span><div class="mtrack"><div style="width:12%"></div></div><b>1</b></div><div class="mrow"><span>Health tech</span><div class="mtrack"><div style="width:12%"></div></div><b>1</b></div></div>
+    <div class="card full"><h2>Every application, anonymised</h2>
+      <div class="scroll"><table><thead><tr><th>Week of</th><th>Sector</th><th>Role family</th><th>Status</th></tr></thead><tbody><tr><td class="num">30.11</td><td>Finance</td><td>AI and agents</td><td><span class="st st-open">Open</span></td></tr><tr><td class="num">30.11</td><td>Via a recruiter or job platform</td><td>Project and delivery</td><td><span class="st st-open">Open</span></td></tr><tr><td class="num">30.11</td><td>Technology</td><td>AI and agents</td><td><span class="st st-open">Open</span></td></tr><tr><td class="num">30.11</td><td>Technology</td><td>Product management</td><td><span class="st st-open">Open</span></td></tr><tr><td class="num">23.11</td><td>Finance</td><td>Data and reporting</td><td><span class="st st-open">Open</span></td></tr><tr><td class="num">23.11</td><td>Consumer</td><td>Content</td><td><span class="st st-open">Open</span></td></tr><tr><td class="num">23.11</td><td>Via a recruiter or job platform</td><td>Project and delivery</td><td><span class="st st-open">Open</span></td></tr><tr><td class="num">23.11</td><td>Via a recruiter or job platform</td><td>Product management</td><td><span class="st st-open">Open</span></td></tr><tr><td class="num">23.11</td><td>Services</td><td>AI and agents</td><td><span class="st st-open">Open</span></td></tr><tr><td class="num">23.11</td><td>Technology</td><td>Product management</td><td><span class="st st-open">Open</span></td></tr><tr><td class="num">23.11</td><td>Via a recruiter or job platform</td><td>Product management</td><td><span class="st st-open">Open</span></td></tr><tr><td class="num">23.11</td><td>Energy and commodities</td><td>Digital innovation</td><td><span class="st st-open">Open</span></td></tr><tr><td class="num">23.11</td><td>Via a recruiter or job platform</td><td>Content</td><td><span class="st st-open">Open</span></td></tr><tr><td class="num">23.11</td><td>Technology</td><td>AI and agents</td><td><span class="st st-open">Open</span></td></tr><tr><td class="num">23.11</td><td>Technology</td><td>AI and agents</td><td><span class="st st-open">Open</span></td></tr><tr><td class="num">16.11</td><td>Via a recruiter or job platform</td><td>Design</td><td><span class="st st-open">Open</span></td></tr><tr><td class="num">16.11</td><td>Via a recruiter or job platform</td><td>Data and reporting</td><td><span class="st st-open">Open</span></td></tr><tr><td class="num">16.11</td><td>Technology</td><td>AI and agents</td><td><span class="st st-open">Open</span></td></tr><tr><td class="num">16.11</td><td>Finance</td><td>Client facing</td><td><span class="st st-closed">Closed</span></td></tr><tr><td class="num">16.11</td><td>Health tech</td><td>Design</td><td><span class="st st-open">Open</span></td></tr><tr><td class="num">16.11</td><td>Via a recruiter or job platform</td><td>Product management</td><td><span class="st st-open">Open</span></td></tr><tr><td class="num">16.11</td><td>Technology</td><td>Product management</td><td><span class="st st-closed">Closed</span></td></tr><tr><td class="num">16.11</td><td>Consumer</td><td>Design</td><td><span class="st st-closed">Closed</span></td></tr><tr><td class="num">16.11</td><td>Technology</td><td>Design</td><td><span class="st st-closed">Closed</span></td></tr></tbody></table></div>
+    </div>
+    <div class="card full"><h2>How it works</h2>
+      <div class="flow">
+        <div class="priv"><b>Private tracker</b>Excel, on my laptop</div><span class="arr">→</span>
+        <div><b>Build script</b>Python, every morning</div><span class="arr">→</span>
+        <div class="pub"><b>Two outputs</b>private dashboard, and this page</div>
+      </div>
+      <ul class="rules">
+        <li><b>Removed, not hidden.</b> Names are dropped in the script, so they are not in the page source either. Blurring with CSS would still leak them.</li>
+        <li><b>Broad buckets.</b> Each application is reduced to a wide sector, a role family and the week, so no row points back to one company.</li>
+        <li><b>A leak check before publishing.</b> The script scans the finished page for every company name and refuses to write it if one appears.</li>
+        <li><b>Same pattern as my work agents.</b> One source of data, a different output for each reader, and rules written into the code. <a href="agents.html">Read the write-up</a>.</li>
+      </ul>
+    </div>
+  </div>
+  <footer>Eleni Grigoriou · Geneva, Switzerland</footer>
+</main>
+</body>
+</html>
