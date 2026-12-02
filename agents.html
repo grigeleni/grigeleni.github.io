@@ -63,7 +63,7 @@ figcaption{font-size:.85rem;color:var(--muted);margin-top:10px}
 .agents{display:grid;gap:12px;margin:16px 0 6px}
 .agent{position:relative;overflow:hidden;padding:18px 18px 14px 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
 .agent::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,var(--powder))}
-.agent:nth-child(2){--c:var(--mint)}.agent:nth-child(3){--c:var(--blush)}
+.agent:nth-child(2){--c:var(--mint)}.agent:nth-child(3){--c:var(--blush)}.agent:nth-child(4){--c:var(--butter)}
 .agent .when{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 .agent ul{margin:6px 0 0;padding-left:20px}
 .agent li{margin-bottom:4px;font-size:.95rem}
@@ -234,7 +234,7 @@ footer{color:var(--muted);font-size:.85rem;padding-bottom:40px}
 
 <section id="open">
   <span class="num">Open it yourself</span>
-  <h2>Three projects you can open and run</h2>
+  <h2>Projects you can open and run</h2>
   <p>The company work below is confidential, so I rebuilt the same ideas on my own data, in the open.</p>
   <div class="agents">
     <div class="agent">
@@ -251,6 +251,11 @@ footer{color:var(--muted);font-size:.85rem;padding-bottom:40px}
       <span class="when">Live page · agent monitoring</span>
       <h3><a href="agent-monitor.html">Watching the agent in production</a></h3>
       <p>Every run of the job-fit agent writes one line to a log: status, failure kind, time, turns and its decision, never the ad itself. A daily page turns that into checks with targets: runs that finish, speed, agreement with my own decisions on unseen ads, drift in how often it says apply, and whether each scheduled job ran on time.</p>
+    </div>
+    <div class="agent">
+      <span class="when">Live page · GitHub Actions + Google Analytics API</span>
+      <h3><a href="traffic.html">Who visits this site</a></h3>
+      <p>The daily Google Analytics export I built at work, pointed at this site. A GitHub Action reads the last 28 days every morning through a read-only service account and rebuilds the page. If the API call fails, the last good page stays online and the run fails loudly.</p>
     </div>
   </div>
 </section>

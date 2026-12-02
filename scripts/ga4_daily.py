@@ -49,14 +49,33 @@ PAGE_NAMES = {"/": "CV", "/index.html": "CV", "/portfolio.html": "Portfolio", "/
               "/job-search.html": "Job search page", "/traffic.html": "This page", "/monogram.html": "Monogram"}
 
 
+def tidy(d: dict) -> dict:
+    """Fold "/" into the CV page, and label unknown countries."""
+    pages = {}
+    for path, views, users in d["pages"]:
+        key = "/index.html" if path == "/" else path
+        v, u = pages.get(key, (0, 0))
+        pages[key] = (v + views, u + users)
+    d = dict(d, pages=sorted(([k, v, u] for k, (v, u) in pages.items()), key=lambda r: -r[1]))
+    d["countries"] = [[c if c and c != "(not set)" else "Unknown", n] for c, n in d["countries"]]
+    # one slot per day for the whole window, so a quiet day shows as an empty slot
+    have = {r[0]: r for r in d["daily"]}
+    end = dt.datetime.strptime(max(have), "%Y%m%d").date() if have else dt.date.today() - dt.timedelta(days=1)
+    days = [(end - dt.timedelta(days=i)).strftime("%Y%m%d") for i in range(DAYS - 1, -1, -1)]
+    d["daily"] = [have.get(k, [k, 0.0, 0.0, 0.0]) for k in days]
+    return d
+
+
 def render(d: dict, today: dt.date) -> str:
     esc = lambda v: html.escape(str(v))
+    d = tidy(d)
     daily = d["daily"]
     users = [r[1] for r in daily]
     last7, prev7 = sum(users[-7:]), sum(users[-14:-7])
     change = "" if not prev7 else f"{'+' if last7 >= prev7 else ''}{round(100 * (last7 - prev7) / prev7)}% vs the week before"
     views = sum(r[3] for r in daily)
-    top_page = PAGE_NAMES.get(d["pages"][0][0], d["pages"][0][0]) if d["pages"] else "-"
+    ranked = [r for r in d["pages"] if r[0] != "/monogram.html"]  # mostly views of the logo embedded in the CV
+    top_page = PAGE_NAMES.get(ranked[0][0], ranked[0][0]) if ranked else "-"
 
     h, bw, gap = 120, 16, 4
     vmax = max(users + [1])
