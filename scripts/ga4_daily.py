@@ -108,10 +108,10 @@ def render(d: dict, today: dt.date) -> str:
 <title>Eleni Grigoriou · Site traffic, rebuilt daily</title>
 <meta name="description" content="Daily traffic report for this site, pulled from the Google Analytics Data API by a scheduled GitHub Action.">
 <link rel="canonical" href="https://grigeleni.github.io/traffic.html">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{{--text:#26324a;--muted:#667085;--line:#ebe4d7;--soft:#f5f1e8;--bg:#fbf8f2;--card:#fffdf9;--accent:#2B3A55;--rose:#c9677c;--powder:#A9C6EA}}
-*{{box-sizing:border-box}} body{{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Karla,system-ui,sans-serif}}
+*{{box-sizing:border-box}} body{{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif}}
 a{{color:var(--accent);text-decoration-color:var(--powder);text-underline-offset:3px}}
 .wrap{{max-width:860px;margin:0 auto;padding:0 20px}}
 .bar{{position:sticky;top:0;z-index:5;background:rgba(251,248,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}}
@@ -120,18 +120,18 @@ a{{color:var(--accent);text-decoration-color:var(--powder);text-underline-offset
 .bar .me img{{width:30px;height:30px;border-radius:50%;object-fit:cover}}
 .bar nav a{{color:var(--muted);font-size:.9rem;padding:6px 10px;border-radius:8px;text-decoration:none}}
 .eyebrow{{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--rose);margin:48px 0 8px}}
-h1{{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:2.2rem;line-height:1.15;margin:0 0 12px}}
-h2{{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.2rem;margin:0 0 12px}}
+h1{{font-family:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:600;font-size:2.2rem;line-height:1.15;margin:0 0 12px}}
+h2{{font-family:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:600;font-size:1.2rem;margin:0 0 12px}}
 .live{{display:inline-flex;align-items:center;gap:7px;font-size:.84rem;color:var(--muted);margin:4px 0 22px}}
 .live i{{width:8px;height:8px;border-radius:50%;background:#8cc5a6;box-shadow:0 0 0 4px #e3f2ea}}
 .tiles{{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}}
 .tile{{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}}
 .tile small{{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}}
-.tile b{{display:block;font-family:Fraunces,Georgia,serif;font-size:1.8rem;font-weight:600;line-height:1.25;margin-top:4px}}
+.tile b{{display:block;font-family:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:1.8rem;font-weight:600;line-height:1.25;margin-top:4px}}
 .tile span{{font-size:.8rem;color:var(--muted)}}
 .grid{{display:grid;grid-template-columns:1fr 1fr;gap:14px}} .card{{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}} .full{{grid-column:1/-1}}
 svg{{display:block;width:100%;height:auto;max-height:220px;overflow:visible}} svg rect{{fill:#86A9D6}} svg .bar:hover rect{{fill:#2B3A55}} svg .bar rect[fill=transparent]{{fill:transparent}}
-svg text{{font:10px Karla,sans-serif;fill:var(--muted)}}
+svg text{{font:10px 'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;fill:var(--muted)}}
 .mrow{{display:grid;grid-template-columns:150px 1fr 36px;gap:8px;align-items:center;font-size:.88rem;margin-bottom:7px}}
 .mtrack{{height:8px;border-radius:5px;background:#f1ece2}} .mtrack div{{height:100%;border-radius:5px;background:var(--accent)}} .mrow b{{text-align:right}}
 .muted{{color:var(--muted)}} ul{{margin:0;padding-left:20px}} li{{margin-bottom:5px}}
