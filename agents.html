@@ -18,7 +18,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M16 17 28 23 16 29 4 23z%27 fill=%27%2386A9D6%27/%3E%3Cpath d=%27M16 13 28 19 16 25 4 19z%27 fill=%27%239FD0B7%27/%3E%3Cpath d=%27M16 9 28 15 16 21 4 15z%27 fill=%27%23E48C9D%27/%3E%3Cpath d=%27M16 5 28 11 16 17 4 11z%27 fill=%27%23F6E7A1%27 stroke=%27%232B3A55%27 stroke-width=%271%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--text:#26324a;--muted:#667085;--line:#ebe4d7;--soft:#f5f1e8;--bg:#fbf8f2;--card:#fffdf9;
   --accent:#2B3A55;--rose:#c9677c;--powder:#A9C6EA;--mint:#C8E6D6;--blush:#F2A7B5;--butter:#F6E7A1;--radius:12px}
@@ -181,6 +181,57 @@ footer{color:var(--muted);font-size:.85rem;padding-bottom:40px}
 @media (max-width:640px){.fitrow{flex-direction:column}.go{width:100%}}
 .work-note{margin-top:52px;padding:16px 18px;border-radius:var(--radius);background:#f0f5fc;border:1px solid #dfe8f5}
 .work-note p{margin:4px 0 0;font-size:.95rem;color:#2d3746}
+
+/* Calm restyle 2026-12-03: one accent, rules and spacing instead of colour, matching the homepage */
+:root{--text:#1f2430;--muted:#6a6f7a;--line:#e6e1d8;--soft:#f4f0e8;--bg:#fbf9f5;--card:#fbf9f5;--accent:#2B3A55;--rose:#2B3A55}
+::selection{background:#e3e6ec}
+.bar{background:rgba(251,249,245,.95)}
+.bar nav a{border-radius:0}
+.bar nav a:hover{background:transparent;box-shadow:inset 0 -2px 0 var(--line)}
+.eyebrow,.num{color:var(--muted)}
+.note{background:transparent;border:0;border-left:2px solid var(--line);border-radius:0;padding:4px 0 4px 14px}
+.meta{gap:0}
+.meta li{background:none;border:0;border-radius:0;padding:0;font-size:.9rem}
+.meta li:not(:last-child)::after{content:"·";margin:0 10px;color:#b5b0a6}
+figure{border-radius:4px}
+.contact{background:none;color:var(--text);border-top:1px solid var(--line);border-radius:0;padding:34px 0 0;margin-top:56px}
+.contact h2{color:var(--text)}
+.contact p{color:var(--muted)}
+.btn{border-radius:6px;font-weight:500;color:var(--text);border-color:var(--line)}
+.btn:hover{background:var(--soft)}
+.btn.solid{background:var(--accent);color:#fff;border-color:var(--accent)}
+a{text-decoration-color:#c9c3b8}
+.agent{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0 10px}
+.agent::before{display:none}
+.rules{gap:0 28px}
+.rules div{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0}
+.bugs div{background:none;border-radius:4px}
+.bugs p+p{background:var(--soft)}
+.bugs p+p small{color:var(--muted)}
+.ba>div{border-radius:4px;background:none}
+.ba .b{background:none}
+.ba .a{background:var(--soft);border-color:var(--line)}
+.ba .tools i{background:none;border-style:solid;border-radius:4px}
+.hand,.ba .arrow{font-family:Karla,sans-serif;font-style:italic;font-weight:500;font-size:.95rem;color:var(--muted)}
+.paper{transform:none;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.tag{border-radius:3px;background:var(--soft)!important;border:1px solid var(--line)}
+.flags li::before{color:var(--muted)}
+:root{--powder:#2B3A55;--mint:#8e97a8;--blush:#d4cec3;--butter:#ece6da}
+.check-row .ok{color:#fff}
+.check{border-radius:4px}
+.check-head .pill{border-radius:3px;background:var(--soft);color:var(--text);border:1px solid var(--line)}
+.fit{background:none;border-radius:4px}
+.fit textarea{border-radius:4px}
+.fit textarea:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.chips button{border-radius:4px;background:none}
+.chips button:hover{border-color:var(--accent)}
+.go{border-radius:6px}
+.work-note{background:none;border:0;border-left:2px solid var(--line);border-radius:0;padding:4px 0 4px 16px}
+.bar nav{gap:4px 20px;flex-wrap:wrap}
+.bar .wrap{height:auto;min-height:56px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.bar nav a{padding:0;font-size:.92rem}
+.bar nav a.on{color:var(--text);font-weight:600}
+.bar nav a:hover{box-shadow:none;color:var(--text)}
 </style>
 </head>
 <body>
@@ -189,12 +240,10 @@ footer{color:var(--muted);font-size:.85rem;padding-bottom:40px}
   <div class="wrap">
     <a class="me" href="index.html"><img src="photo.jpg" alt="">Eleni Grigoriou</a>
     <nav>
-      <a href="#agents" class="hide-m">The agents</a>
-      <a href="#guardrails" class="hide-m">Guardrails</a>
-      <a href="#testing" class="hide-m">Release testing</a>
-      <a href="#open" class="hide-m">Open projects</a>
+      <a href="index.html">Profile</a>
       <a href="portfolio.html">Portfolio</a>
-      <a href="index.html">CV</a>
+      <a href="agents.html" class="on">AI agents</a>
+      <a href="index.html#contact">Contact</a>
     </nav>
   </div>
 </div>
@@ -295,12 +344,12 @@ footer{color:var(--muted);font-size:.85rem;padding-bottom:40px}
     <svg viewBox="0 0 720 220" role="img" aria-label="Data sources HubSpot, social channels and Google Analytics feed scheduled agents and Python jobs through read-only connections. They compare with yesterday's snapshot and write a short report with what changed and data quality flags.">
       <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#2B3A55"/></marker></defs>
       <g font-family="Karla,sans-serif">
-        <rect x="10" y="20" width="170" height="48" rx="10" fill="#eef4fb" stroke="#A9C6EA"/>
+        <rect x="10" y="20" width="170" height="48" rx="10" fill="#fbf9f5" stroke="#c9c3b8"/>
         <text x="95" y="49" text-anchor="middle" font-size="14" font-weight="700" fill="#2B3A55">HubSpot CRM</text>
-        <rect x="10" y="86" width="170" height="48" rx="10" fill="#eef4fb" stroke="#A9C6EA"/>
+        <rect x="10" y="86" width="170" height="48" rx="10" fill="#fbf9f5" stroke="#c9c3b8"/>
         <text x="95" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#2B3A55">Social channels</text>
         <text x="95" y="125" text-anchor="middle" font-size="11.5" fill="#667085">LinkedIn, YouTube</text>
-        <rect x="10" y="152" width="170" height="48" rx="10" fill="#eef4fb" stroke="#A9C6EA"/>
+        <rect x="10" y="152" width="170" height="48" rx="10" fill="#fbf9f5" stroke="#c9c3b8"/>
         <text x="95" y="181" text-anchor="middle" font-size="14" font-weight="700" fill="#2B3A55">Google Analytics 4</text>
 
         <path d="M180 44C215 44 215 110 248 110" fill="none" stroke="#2B3A55" stroke-width="1.5" marker-end="url(#ar)"/>
@@ -308,14 +357,14 @@ footer{color:var(--muted);font-size:.85rem;padding-bottom:40px}
         <path d="M180 176C215 176 215 110 248 110" fill="none" stroke="#2B3A55" stroke-width="1.5" marker-end="url(#ar)"/>
         <text x="214" y="98" text-anchor="middle" font-size="11" fill="#667085">read only</text>
 
-        <rect x="252" y="62" width="200" height="96" rx="12" fill="#fdf8e3" stroke="#e9d77a" stroke-width="1.5"/>
+        <rect x="252" y="62" width="200" height="96" rx="12" fill="#f4f0e8" stroke="#2B3A55" stroke-width="1.5"/>
         <text x="352" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="#2B3A55">Scheduled agents</text>
         <text x="352" y="112" text-anchor="middle" font-size="12.5" fill="#667085">and Python jobs</text>
         <text x="352" y="134" text-anchor="middle" font-size="12.5" fill="#667085">every weekday morning</text>
 
         <path d="M452 110H486" stroke="#2B3A55" stroke-width="1.5" marker-end="url(#ar)"/>
 
-        <rect x="490" y="40" width="220" height="140" rx="12" fill="#eef7f1" stroke="#9FD0B7"/>
+        <rect x="490" y="40" width="220" height="140" rx="12" fill="#f4f0e8" stroke="#c9c3b8"/>
         <text x="600" y="70" text-anchor="middle" font-size="15" font-weight="700" fill="#2B3A55">Morning report</text>
         <g font-size="12.5" fill="#26324a">
           <text x="512" y="98">• What changed since yesterday</text>
@@ -411,7 +460,7 @@ footer{color:var(--muted);font-size:.85rem;padding-bottom:40px}
 
         <text x="10" y="66" font-size="14" font-weight="700" fill="#2B3A55">Normal day</text>
         <line x1="120" y1="61" x2="700" y2="61" stroke="#ebe4d7" stroke-width="2"/>
-        <rect x="160" y="38" width="180" height="46" rx="10" fill="#eef7f1" stroke="#9FD0B7"/>
+        <rect x="160" y="38" width="180" height="46" rx="10" fill="#f4f0e8" stroke="#c9c3b8"/>
         <text x="250" y="59" text-anchor="middle" font-size="13" font-weight="700" fill="#2B3A55">✓ Report updated</text>
         <text x="250" y="75" text-anchor="middle" font-size="11.5" fill="#667085">dated today</text>
         <path d="M340 61H436" stroke="#2B3A55" stroke-width="1.4" marker-end="url(#ar2)"/>
@@ -421,14 +470,14 @@ footer{color:var(--muted);font-size:.85rem;padding-bottom:40px}
 
         <text x="10" y="146" font-size="14" font-weight="700" fill="#2B3A55">Laptop asleep</text>
         <line x1="120" y1="141" x2="700" y2="141" stroke="#ebe4d7" stroke-width="2"/>
-        <rect x="160" y="118" width="180" height="46" rx="10" fill="#fdf4f6" stroke="#F2A7B5" stroke-dasharray="5 4"/>
-        <text x="250" y="139" text-anchor="middle" font-size="13" font-weight="700" fill="#8a2f44">✗ Run missed</text>
+        <rect x="160" y="118" width="180" height="46" rx="10" fill="#fbf9f5" stroke="#c9c3b8" stroke-dasharray="5 4"/>
+        <text x="250" y="139" text-anchor="middle" font-size="13" font-weight="700" fill="#2B3A55">✗ Run missed</text>
         <text x="250" y="155" text-anchor="middle" font-size="11.5" fill="#667085">report still from yesterday</text>
         <path d="M340 141H436" stroke="#2B3A55" stroke-width="1.4" marker-end="url(#ar2)"/>
-        <rect x="440" y="118" width="180" height="46" rx="10" fill="#eef7f1" stroke="#9FD0B7"/>
+        <rect x="440" y="118" width="180" height="46" rx="10" fill="#f4f0e8" stroke="#c9c3b8"/>
         <text x="530" y="139" text-anchor="middle" font-size="13" font-weight="700" fill="#2B3A55">✓ Refresh now</text>
         <text x="530" y="155" text-anchor="middle" font-size="11.5" fill="#667085">yesterday → run it</text>
-        <text x="640" y="188" text-anchor="middle" font-size="19" fill="#c9677c" font-family="'Dancing Script',cursive" font-weight="600">never a double run</text>
+        <text x="640" y="188" text-anchor="middle" font-size="15" fill="#6a6f7a" font-family="Karla,sans-serif" font-style="italic">never a double run</text>
       </g>
     </svg>
     <figcaption>The fallback task only checks the report's date, so it fixes a missed morning without ever running twice.</figcaption>

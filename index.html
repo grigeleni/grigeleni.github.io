@@ -23,185 +23,81 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --text:#1c2430;--muted:#5d6878;--line:#e4e8ee;--soft:#f5f7fa;--bg:#ffffff;
-  --accent:#1f4e79;--accent-soft:#eaf1f8;--radius:12px;
-}
+:root{--text:#1f2430;--muted:#6a6f7a;--line:#e6e1d8;--bg:#fbf9f5;--accent:#2B3A55}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Karla,system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Karla,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent);text-decoration:underline;text-decoration-color:#c9c3b8;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--accent)}
 .wrap{max-width:820px;margin:0 auto;padding:0 20px}
 
-.bar{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform .25s ease}
-.bar.show{transform:none}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
-.bar .me{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--text)}
-.bar .me img{width:30px;height:30px;border-radius:50%;object-fit:cover}
-.bar nav{display:flex;gap:2px}
-.bar nav a{color:var(--muted);font-size:.9rem;padding:6px 10px;border-radius:8px}
-.bar nav a:hover{text-decoration:none;color:var(--text);background:var(--soft)}
-.bar nav a.on{color:var(--accent);background:var(--accent-soft)}
+.top{position:sticky;top:0;z-index:10;background:rgba(251,249,245,.96);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:54px;flex-wrap:wrap}
+.top .me{font-weight:600;color:var(--text);text-decoration:none}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:.92rem}
+.top nav a{color:var(--muted);text-decoration:none}
+.top nav a:hover{color:var(--text)}
 
-header{padding:64px 0 28px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
-header img{width:132px;height:132px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 5px var(--accent-soft)}
-h1{font-family:Fraunces,Georgia,serif;font-size:2.4rem;font-weight:600;letter-spacing:-.01em;line-height:1.15;margin:0}
-.role{font-size:1.1rem;color:var(--muted);margin:4px 0 14px}
+header{display:flex;gap:28px;align-items:center;padding:56px 0 8px}
+header img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:1px solid var(--line);flex:none}
+h1{font-family:Fraunces,Georgia,serif;font-size:2.3rem;font-weight:600;letter-spacing:-.01em;line-height:1.15;margin:0}
+.role{font-size:1.08rem;margin:4px 0 2px}
+.facts{color:var(--muted);font-size:.95rem;margin:0 0 14px}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
-.btn{display:inline-flex;align-items:center;gap:7px;font:600 .92rem Karla,sans-serif;padding:9px 15px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--text);cursor:pointer;transition:border-color .15s,background .15s}
-.btn:hover{text-decoration:none;border-color:#c4ccd7;background:var(--soft)}
+.btn{display:inline-block;cursor:pointer;background:none;font:500 .92rem Karla,sans-serif;padding:8px 14px;border-radius:6px;border:1px solid var(--line);color:var(--text);text-decoration:none}
+.btn:hover{border-color:#cfc8bb}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn.primary:hover{background:#173d60}
 
-header{grid-template-columns:auto 1fr 230px}
+section{padding-top:44px;scroll-margin-top:60px}
+h2{font-family:Fraunces,Georgia,serif;font-size:1.3rem;font-weight:600;margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:1.02rem;margin:0}
+p{margin:0 0 12px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:6px}
 
-.work{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.work b{display:block;font-size:1rem;line-height:1.35;margin-bottom:4px}
-.work span{display:block;color:var(--muted);font-size:.9rem}
-.work a.wide{grid-column:1/-1}
-.more{margin:12px 0 0;font-size:.93rem}
-.more a::after{content:" \2192"}
+.job{margin-bottom:24px}
+.jh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.jh span{color:var(--muted);font-size:.92rem}
+.co{color:var(--muted);font-size:.95rem;margin:-4px 0 18px}
+.earlier li{margin-bottom:4px}
+.earlier span{color:var(--muted);font-size:.92rem}
 
+.work{list-style:none;padding:0}
+.work li{padding:10px 0;border-bottom:1px solid var(--line);margin:0}
+.work li:first-child{border-top:1px solid var(--line)}
+.work b{display:block;font-weight:600}
+.work span{color:var(--muted);font-size:.93rem}
 
-.summary{font-size:1.06rem;margin:26px 0 0;color:#2d3746}
+.rows{display:grid;grid-template-columns:190px 1fr;gap:8px 20px;margin:0}
+.rows dt{font-weight:600}
+.rows dd{margin:0;color:#33394a}
+.small{color:var(--muted);font-size:.93rem}
 
-section{padding-top:44px;scroll-margin-top:64px}
-h2{font-family:Fraunces,Georgia,serif;font-size:1.35rem;font-weight:600;letter-spacing:0;margin:0 0 18px;display:flex;align-items:center;gap:10px}
-h2::after{content:"";flex:1;height:1px;background:var(--line)}
+footer{margin:56px 0 40px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--muted)}
 
-.hl{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.hl b{display:block;font-size:1rem;margin-bottom:3px}
-.hl span{color:var(--muted);font-size:.93rem}
-
-.company{margin-bottom:26px}
-.chead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
-.chead h3{margin:0;font-size:1.08rem}
-.chead span{color:var(--muted);font-size:.9rem}
-.cnote{color:var(--muted);font-size:.92rem;margin:-6px 0 12px}
-.steps{position:relative;margin-left:6px;padding-left:22px;border-left:2px solid var(--line)}
-details.job{position:relative;margin-bottom:6px}
-details.job::before{content:"";position:absolute;left:-29px;top:15px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #b8c4d2}
-details.job.cur::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
-details.job summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 12px;margin-left:-12px;border-radius:9px;transition:background .15s}
-details.job summary::-webkit-details-marker{display:none}
-details.job summary:hover{background:var(--soft)}
-details.job summary:focus-visible{outline:2px solid var(--accent)}
-.jt{font-weight:600}
-.jt small{font-weight:500;color:var(--muted);margin-left:6px}
-.jd{color:var(--muted);font-size:.88rem;white-space:nowrap;display:flex;align-items:center;gap:8px}
-.jd .loc{color:var(--text);font-weight:500}
-.jd .loc::after{content:"·";margin-left:8px;color:var(--muted)}
-.jd i{display:inline-block;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
-details[open] .jd i{transform:rotate(-135deg) translateY(-1px)}
-details.job ul{margin:2px 0 12px;padding-left:18px;color:#2d3746}
-details.job li{margin-bottom:4px}
-.pill{display:inline-block;font-size:.72rem;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:1px 8px;border-radius:999px;margin-left:8px;vertical-align:2px}
-
-.item{display:flex;justify-content:space-between;gap:16px;margin-bottom:16px}
-.item h3{margin:0;font-size:1rem}
-.item p{margin:2px 0 0;color:var(--muted);font-size:.93rem}
-.item .d{color:var(--muted);font-size:.9rem;white-space:nowrap}
-.pub{display:block;padding:12px 14px;margin:0 -14px 4px;border-radius:10px;color:var(--text);transition:background .15s}
-.pub:hover{text-decoration:none;background:var(--soft)}
-.pub b{font-weight:600;display:block}
-.pub span{color:var(--muted);font-size:.9rem}
-.pub em{font-style:normal;color:var(--accent);font-size:.85rem;font-weight:500}
-
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.tabs button{font:600 .9rem Karla,sans-serif;padding:7px 13px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
-.tabs button:hover{color:var(--text)}
-.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
-.tags{display:flex;flex-wrap:wrap;gap:6px;min-height:40px}
-.tags span{font-size:.88rem;padding:5px 11px;border-radius:7px;background:var(--soft);border:1px solid var(--line)}
-
-.langs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.lang{padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius)}
-.lang .top{display:flex;justify-content:space-between;align-items:baseline}
-.lang b{font-size:1rem}
-.lang .lvl{font-size:.85rem;font-weight:600;color:var(--accent)}
-.lang p{margin:2px 0 10px;color:var(--muted);font-size:.88rem}
-.cefr{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
-.cefr i{height:5px;border-radius:3px;background:var(--line)}
-.cefr i.f{background:var(--accent)}
-
-.contact{margin:52px 0 30px;padding:30px;border-radius:16px;background:var(--accent);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.contact h2{color:#fff;margin:0 0 4px}
-.contact h2::after{display:none}
-.contact p{margin:0;color:#cfdced}
-.contact .btn{background:#fff;color:var(--accent);border-color:#fff}
-.contact .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
-.contact .btn.ghost:hover{background:rgba(255,255,255,.1)}
-footer{color:var(--muted);font-size:.85rem;padding-bottom:40px}
-
-#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--text);color:#fff;padding:9px 16px;border-radius:9px;font-size:.9rem;opacity:0;pointer-events:none;transition:all .25s;z-index:30}
-#toast.show{opacity:1;transform:translate(-50%,0)}
-
-
-:root{--text:#26324a;--muted:#667085;--line:#ebe4d7;--soft:#f5f1e8;--bg:#fbf8f2;--card:#fffdf9;
-  --accent:#2B3A55;--accent-soft:#e3edf9;--powder:#A9C6EA;--mint:#C8E6D6;--blush:#F2A7B5;--butter:#F6E7A1}
-::selection{background:var(--butter)}
-.bar{background:rgba(251,248,242,.92)}
-header img{box-shadow:0 0 0 5px var(--powder)}
-header .btn:not(.primary){background:var(--card)}
-.btn.primary:hover{background:#1e2a40}
-h2::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--blush);transform:rotate(45deg);flex:none}
-details.job.cur::before{box-shadow:0 0 0 4px #f8d3db}
-.pill{background:#f8d3db;color:var(--accent)}
-.cefr i.f{background:#86a9d6}
-.tags span{background:var(--card)}
-.contact p{color:#d9e2f0}
-
-.mesh{width:190px;height:230px;margin:0;justify-self:end}
-.mesh iframe{width:100%;height:100%;display:block;border:0;background:transparent}
-.facts{display:flex;flex-wrap:wrap;gap:4px 22px;margin:4px 0 0;padding:0;list-style:none;color:var(--muted);font-size:.95rem}
-.facts li{position:relative}.facts li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:2px;background:var(--powder);transform:rotate(45deg);margin-right:8px;vertical-align:2px}.facts li:nth-child(2)::before{background:var(--mint)}.facts li:nth-child(3)::before{background:var(--blush)}.facts li:nth-child(4)::before{background:var(--butter)}
-.work{grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
-.work a{position:relative;display:grid;grid-template-columns:44px 1fr;column-gap:8px;padding:16px 4px;border-bottom:1px solid var(--line);color:var(--text)}
-.work a:nth-child(4n+2){--c:#7fbf9f}.work a:nth-child(4n+3){--c:#d9768b}.work a:nth-child(4n+4){--c:#cfae3f}
-.work a:hover{text-decoration:none}
-.work a:hover b{text-decoration:underline;text-decoration-color:var(--c,#86a9d6);text-decoration-thickness:2px;text-underline-offset:4px}
-.work small{grid-row:span 2;font-family:Fraunces,Georgia,serif;font-size:1.25rem;font-weight:600;color:var(--c,#6f97cc);line-height:1.2}
-.work a.img{padding-right:84px}
-.work a.img img{position:absolute;right:4px;top:50%;width:68px;height:68px;transform:translateY(-50%);object-fit:cover;border-radius:8px}
-.hl{gap:22px 32px}
-.hl div{padding:0 0 0 14px;border-left:3px solid var(--powder)}
-.hl div:nth-child(2){border-color:var(--mint)}.hl div:nth-child(3){border-color:var(--blush)}.hl div:nth-child(4){border-color:var(--butter)}
-.lang{background:var(--card)}
 @media (max-width:640px){
   .wrap{padding:0 16px}
-  header{grid-template-columns:1fr;gap:18px;padding-top:40px;position:relative}
-  .mesh{position:absolute;top:24px;right:0;width:110px;height:135px}
-  .mesh figcaption{display:none}
-  .work{grid-template-columns:1fr}
-  header img{width:104px;height:104px}
+  .top .wrap{padding-top:10px;padding-bottom:10px}
+  header{flex-direction:column;align-items:flex-start;gap:16px;padding-top:32px}
+  header img{width:96px;height:96px}
   h1{font-size:1.9rem}
-  .hl,.langs{grid-template-columns:1fr}
-  .bar nav{display:none}
-  details.job summary{flex-direction:column;gap:0}
-  .chead,.item{flex-direction:column;gap:0}
-  .contact{padding:24px}
+  .rows{grid-template-columns:1fr;gap:2px}
+  .rows dd{margin-bottom:10px}
 }
-@media print{
-  .mesh,.bar,.btns,.tabs,.contact .btn,#toast,.work img,.more{display:none!important}
-  .work a.img{padding-right:18px}
-  details.job>ul{display:block}
-  section{padding-top:20px;break-inside:avoid}
-}
-.draft{background:#fff3b0} /* TO CONFIRM: remove class="draft" once confirmed, or delete the line */
+@media print{.top,.btns,footer a{display:none}section{padding-top:20px}}
 </style>
 </head>
 <body>
 
-<div class="bar" id="bar">
+<div class="top">
   <div class="wrap">
-    <a class="me" href="#top"><img src="photo.jpg" alt="">Eleni Grigoriou</a>
+    <a class="me" href="#top">Eleni Grigoriou</a>
     <nav>
-      <a href="#work">Work</a>
       <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
       <a href="#education">Education</a>
-      <a href="#skills">Skills</a>
-      <a href="#languages">Languages</a>
+      <a href="portfolio.html">Portfolio</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -210,10 +106,11 @@ details.job.cur::before{box-shadow:0 0 0 4px #f8d3db}
 <main class="wrap" id="top">
 
 <header>
-  <img src="photo.jpg" alt="Eleni Grigoriou" width="132" height="132">
+  <img src="photo.jpg" alt="Eleni Grigoriou" width="120" height="120">
   <div>
     <h1>Eleni Grigoriou</h1>
-    <p class="role">Senior Director of Product Management<br>Geneva, Switzerland</p>
+    <p class="role">Senior Director of Product Management</p>
+    <p class="facts">Geneva, Switzerland · Swiss work permit B · English C2, German B1</p>
     <div class="btns">
       <a class="btn primary" href="mailto:grigeleni1998@gmail.com">Email me</a>
       <a class="btn" href="https://www.linkedin.com/in/eleni-grigoriou98" target="_blank" rel="noopener">LinkedIn</a>
@@ -222,219 +119,102 @@ details.job.cur::before{box-shadow:0 0 0 4px #f8d3db}
       <button class="btn" onclick="window.print()">Save as PDF</button>
     </div>
   </div>
-  <figure class="mesh"><iframe src="monogram.html?embed&amp;mini" title="Animated EG monogram: hover to open the stack, click to spin it" loading="lazy"></iframe></figure>
 </header>
 
-<ul class="facts">
-  <li>In Geneva since June 2023</li>
-  <li>Swiss work permit B</li>
-  <li>6+ years in product</li>
-  <li>MSc Computer Science</li>
-  <li>English C2 · German B1 · learning French</li>
-</ul>
-
-<p class="summary">I lead product management at ORamaVR, a Geneva company that makes training software for surgeons and other clinicians. I joined as an intern in 2020 and worked as a developer and UI/UX designer before moving into product, so I am at home across design, engineering and business. Most of my work has been on B2B software for hospitals and medical training, and my scope goes beyond VR, covering the training simulations, the cloud training platform and its web dashboards, the AI training assistant and our website.</p>
-
-<section id="work">
-  <h2>Selected work</h2>
-  <div class="work">
-    <a href="portfolio.html#vr"><small>01</small><b>VR interaction patterns for surgical training</b><span>One way to learn every procedure step, reused across all simulations.</span></a>
-    <a href="portfolio.html#dashboards"><small>02</small><b>Analytics dashboards for training data</b><span>Session data turned into views that trainees and instructors can read.</span></a>
-    <a href="portfolio.html#system"><small>03</small><b>One design system across every product</b><span>Shared foundations and components for screens and VR.</span></a>
-    <a href="portfolio.html#stores"><small>04</small><b>Self-serve stores for a freemium model</b><span>From a free sign-up to a paid subscription, with no sales call.</span></a>
-    <a href="portfolio.html#brand"><small>05</small><b>A personal brand identity</b><span>Monogram, colour, type, icons and templates built on one isometric grid.</span></a>
-    <a href="portfolio.html#patterns" class="img"><img src="img/pattern-insert.webp" alt="" width="520" height="520" loading="lazy"><small>06</small><b>Pattern-driven feedback for XR training</b><span>MSc research that cut setup from a day to two minutes.</span></a>
-    <a href="portfolio.html#vrui" class="img"><img src="img/vrui-report.webp" alt="" width="1600" height="1000" loading="lazy"><small>07</small><b>UI in VR: session analytics, replay and the authoring panel</b><span>In-headset results for trainees and a no-code panel for authors, with an AI Assistant.</span></a>
-    <a href="portfolio.html#more"><small>+</small><b>More work: website, dashboards, design proposals and video</b><span>The company website, a revenue calculator, design proposals and video.</span></a>
-  </div>
-  <p class="more"><a href="portfolio.html">See the full design portfolio</a></p>
+<section id="about">
+  <h2>About</h2>
+  <p>I lead product management at ORamaVR, a Geneva company that makes training software for surgeons and other clinicians. I joined as an intern in 2020 and worked as a developer and UI/UX designer before moving into product, so I am at home across design, engineering and business. My scope covers the VR training simulations, the cloud training platform and its web dashboards, the AI training assistant and our website.</p>
 </section>
 
 <section id="highlights">
-  <h2>Highlights</h2>
-  <div class="hl">
-    <div><b>Intern to Senior Director in under 6 years</b><span>Promoted six times at the same company, from XR content intern to leading product.</span></div>
-    <div><b>30+ institutions in 10 countries</b><span>Lead the product behind a platform used by hospitals and medical training centres. Led 7 major projects and won 4 RFPs, including in Switzerland and the US.</span></div>
-    <div><b>Technical background</b><span>Former developer with an MSc in Computer Science, so I speak the engineers' language.</span></div>
-    <div><b>Published research</b><span>First author on arXiv and co-author in IEEE Computer Graphics and Applications and Springer.</span></div>
-  </div>
+  <h2>Career highlights</h2>
+  <ul>
+    <li>Won 4 RFPs, including a Swiss hospital (CHF 100K, against more than 10 VR vendors) and a global medical device leader (€600K for one year), which made us its preferred VR vendor</li>
+    <li>Owned the full client lifecycle on 7 major projects with global medical device leaders, hospitals and surgical associations</li>
+    <li>Launched the cloud training platform with 0 critical blockers and all sales teams trained, covering a client portal for hospitals and resellers and an internal admin console for our team</li>
+    <li>Led two releases of robotic knee surgery VR training for a Fortune 500 orthopaedic device leader (CHF 70K+), from storyboard to launch</li>
+    <li>Brought 80%+ of releases in on the committed dates, cut roadmap-driven rework by 30% and delivery delays by 60%</li>
+  </ul>
 </section>
 
 <section id="experience">
   <h2>Experience</h2>
+  <p class="co"><b style="color:var(--text)">ORamaVR SA</b> · Training software for healthcare · Geneva and Heraklion · 2020 to today</p>
 
-  <div class="company">
-    <div class="chead"><h3>ORamaVR SA</h3><span>Geneva &amp; Heraklion · 2020 – Present</span></div>
-    <p class="cnote">Training software for healthcare. Click a role to see the details.</p>
-    <div class="steps">
-      <details class="job cur" open>
-        <summary><span class="jt">Senior Director of Product Management<span class="pill">Current</span></span><span class="jd"><span class="loc">Geneva</span>Jan 2026 – Present<i></i></span></summary>
-        <ul>
-          <li>Lead product management for a medical training platform made of a simulation authoring tool, a custom simulation service, a cloud-based multi-user training platform with its web dashboards, an AI training assistant and a library of 48 surgical simulations (90+ scenarios), used at 30+ institutions in 10 countries</li>
-          <li>Lead a team of about 10 people through three team leads for simulation delivery, technical direction and design, and cloud, and connect the Geneva headquarters with the R&amp;D team in Greece</li>
-          <li>Brought at least 80% of releases and launches in on the committed dates and cut rework caused by roadmap changes by 30% per release against the Q4 2025 baseline</li>
-          <li>Led the launch of the cloud training platform, from the product definition, simulation catalogue, licensing logic and user flows, validated across product, business and operations, to launch with 0 critical blockers and every sales and business stakeholder trained</li>
-          <li>Designed the partner and reseller model for the cloud training platform, with multi-tenant administration, licence pools, sub-tenants and audit views, a partner guide and a public <a href="https://oramavr.com/partner-earnings" target="_blank" rel="noopener">revenue-share calculator</a></li>
-          <li>Owned the full client lifecycle on 7 major projects with global healthcare and medical device leaders, hospitals and surgical associations, from pre-sales, demos, proposals and negotiation through onboarding and delivery to ongoing client communication and support</li>
-          <li>Sole point of contact for a global medical device client, through legal review and negotiation of the master service agreement to signature, then work orders, delivery and support</li>
-          <li>Run the custom simulation service and delivered 4 projects a week ahead of the agreed deadlines, with 20% fewer client corrections in the final phase, every final deployment on the agreed date and no major issues found in the client's UX and technical review</li>
-          <li>Product and clinical lead on enterprise accounts, where I define scope, approve storyboards and sign off clinical accuracy with medical experts</li>
-          <li>Answered every inbound lead within 3 business days and ran about 15 demo calls a month, handing qualified leads to sales through the HubSpot pipeline</li>
-          <li>Built the sales enablement kit, 10 standard product-led demos and 5 reusable one-pagers, flyers and pitch decks, cutting ad hoc product questions from sales and marketing by 30% against the Q4 2025 baseline</li>
-          <li>Turn a client request into scoped requirements within 3 hours, and market needs into roadmap priorities through market and competitor analysis with AI research tools, LinkedIn Sales Navigator, Google Analytics 4, Google Trends, HubSpot reports, industry reports and PubMed</li>
-          <li>Led the go-to-market for the 2026 pricing launch, including sales material, the pricing pages on the website and the launch campaign</li>
-          <li>Designed two self-serve online stores on the customer portal, for the authoring tool and the cloud training platform, a freemium model where users start free and upgrade to monthly or annual credit-card subscriptions without a sales call</li>
-          <li>Worked with legal on NDAs, data processing agreements and in-app notices for clinical training data and new markets</li>
-          <li>Lead the company's design and brand across product and marketing, from the UI/UX of our apps and web platform to the website, campaign visuals, imagery, flyers, presentations and business cards, keeping one consistent look</li>
-          <li>Designed, built and own the company website, <a href="https://oramavr.com" target="_blank" rel="noopener">oramavr.com</a>, and run our digital marketing: LinkedIn posts, email campaigns in HubSpot and Mailchimp, Google Ads and LinkedIn Ads campaigns, and video content, tracked through a daily Google Analytics 4 export and traffic dashboard I automated in Python</li>
-          <li>Managed app releases on Google Play, the Apple App Store (iOS and visionOS) and the Meta Quest store, including submissions, review guidelines and store listings</li>
-          <li>Report to leadership through KPI dashboards, OKR status updates and a quarterly product risk and dependency review for the CEO, CTO and CBO</li>
-          <li>Introduced AI agents for product operations, including a company knowledge base that AI keeps up to date</li>
-        </ul>
-      </details>
-      <details class="job">
-        <summary><span class="jt">Vice President of Product Management</span><span class="jd"><span class="loc">Geneva</span>Jun 2024 – Dec 2025<i></i></span></summary>
-        <ul>
-          <li>Set product vision and strategy for the simulation portfolio, aligned with company growth targets</li>
-          <li>Delivered 8 client projects in 2024 and 2025 and cut delivery delays by 60%, running release cycles end to end from requirements to launch</li>
-          <li>Won 4 RFPs, including a Swiss hospital (CHF 100K, against 10+ VR vendors) and a client in the US, and wrote client proposals for hospitals, universities and medical device companies, covering scope, clinical content, delivery plan, hosting and pricing</li>
-          <li>Led the business and technical teams on our largest proposal to date, worth €600K for one year, in an RFP that selected us as one of a global medical device client's preferred MedTech VR vendors</li>
-          <li>Ran business development with a university forensic medicine department, growing the account from a first small simulation to a €24K SDK subscription and opening a new market for medical XR training</li>
-          <li>Led our entry to the VIVE XR Healthcare Challenge 2024 by HTC VIVE, selected as one of the top 3 finalists</li>
-          <li>Supported a UK partner studio through its first medical XR simulation on our SDK, built for an NHS hospital trust, with a single support question in six months and the partner calling the SDK "absolutely amazing"</li>
-          <li>Worked with engineering and design to ship user-tested products for hospitals and medical training centres</li>
-        </ul>
-      </details>
-      <details class="job">
-        <summary><span class="jt">Senior Product &amp; UI/UX Manager</span><span class="jd"><span class="loc">Geneva</span>Sep 2023 – Jun 2024<i></i></span></summary>
-        <ul>
-          <li>Led product design for complex surgical simulation modules, from wireframes to high-fidelity prototypes</li>
-          <li>Ran user research with clinicians and trainees to drive prioritisation and UX improvements</li>
-          <li>Owned the design system used across all products, working in Figma and the Adobe Creative Suite</li>
-        </ul>
-      </details>
-      <details class="job">
-        <summary><span class="jt">Product Manager &amp; UI/UX</span><span class="jd"><span class="loc">Heraklion → Geneva</span>Jan 2022 – Sep 2023<i></i></span></summary>
-        <ul>
-          <li>Turned customer and market research into requirements and user stories, through to shipped features</li>
-          <li>Owned the backlog, QA and user testing in an Agile/Scrum team</li>
-          <li>Designed wireframes and prototypes and defined the VR interaction patterns still used across the products</li>
-        </ul>
-      </details>
-      <details class="job">
-        <summary><span class="jt">UI/UX &amp; Cloud Developer</span><span class="jd"><span class="loc">Heraklion</span>Apr 2021 – Jan 2022<i></i></span></summary>
-        <ul>
-          <li>Built web applications and analytics dashboards (HTML, CSS, JavaScript)</li>
-          <li>Developed REST APIs with .NET Core and EF Core and managed MySQL and SQL Server databases</li>
-          <li>Ran usability tests and iterated on the UX based on feedback</li>
-        </ul>
-      </details>
-      <details class="job">
-        <summary><span class="jt">UI/UX &amp; Frontend Developer</span><span class="jd"><span class="loc">Heraklion</span>Nov 2020 – Apr 2021<i></i></span></summary>
-        <ul>
-          <li>Developed user interfaces in Unity, C++ (Qt) and Java (Swing/JavaFX) and contributed to the MAGES SDK</li>
-        </ul>
-      </details>
-      <details class="job">
-        <summary><span class="jt">XR Content Developer<small>Internship</small></span><span class="jd"><span class="loc">Heraklion</span>Jul 2020 – Oct 2020<i></i></span></summary>
-        <ul>
-          <li>Developed VR content and interfaces in Unity using C# and C++</li>
-        </ul>
-      </details>
-    </div>
+  <div class="job">
+    <div class="jh"><h3>Senior Director of Product Management</h3><span>Geneva · Jan 2026 to today</span></div>
+    <ul>
+      <li>Own the roadmap and backlog for the whole portfolio, VR and web, covering 48 surgical simulations, the authoring tool, the custom simulation service, the cloud training platform and its web dashboards, and the AI training assistant</li>
+      <li>Owned the full client lifecycle on 7 major projects, and was sole point of contact for a global medical device client from the master service agreement to delivery</li>
+      <li>Run the custom simulation service and delivered 4 projects a week early, with 20% fewer client corrections in the final phase</li>
+      <li>Ran the 2026 pricing launch with two freemium stores, and app releases on Google Play, the App Store and Meta Quest</li>
+      <li>Lead the company's design and brand, from product UI/UX and <a href="https://oramavr.com" target="_blank" rel="noopener">oramavr.com</a> to campaign visuals, imagery, flyers and cards</li>
+      <li>Built the sales enablement kit and run about 15 demo calls a month, and report KPIs, OKRs and risks to leadership</li>
+      <li>Built <a href="agents.html">AI agents</a> for product operations and a knowledge base that AI keeps up to date</li>
+      <li>Lead about 10 people through three team leads in Geneva and Greece</li>
+    </ul>
   </div>
 
-  <div class="company">
-    <div class="chead"><h3>Hellenic Duty Free Shops</h3><span>Rhodes Airport · Jun – Oct 2018 and 2019</span></div>
-    <div class="steps">
-      <details class="job">
-        <summary><span class="jt">Sales Cashier<small>Seasonal</small></span><span class="jd"><span class="loc">Rhodes</span>2 summers<i></i></span></summary>
-        <ul><li>Customer service in a busy international retail environment</li></ul>
-      </details>
-    </div>
+  <div class="job">
+    <div class="jh"><h3>Vice President of Product Management</h3><span>Geneva · Jun 2024 to Dec 2025</span></div>
+    <ul>
+      <li>Set product strategy and the roadmap for the simulation portfolio, with KPIs to track adoption after each release</li>
+      <li>Delivered 8 client projects in 2024 and 2025 and cut delivery delays by 60%</li>
+      <li>Led our largest proposal to date (€600K for one year) and opened forensic medicine as a new market</li>
+      <li>Top 3 finalist in the VIVE XR Healthcare Challenge 2024</li>
+    </ul>
   </div>
+
+  <div class="job">
+    <h3 style="margin-bottom:6px">Earlier roles at ORamaVR</h3>
+    <ul class="earlier">
+      <li>Senior Product and UI/UX Manager <span>· 2023 to 2024 · product design, user tests with clinicians, the design system</span></li>
+      <li>Product Manager and UI/UX <span>· 2022 to 2023 · requirements, backlog, QA and the VR interaction patterns</span></li>
+      <li>UI/UX and Cloud Developer <span>· 2021 to 2022 · web apps, analytics dashboards and REST APIs</span></li>
+      <li>UI/UX and Frontend Developer, XR Content Developer intern <span>· 2020 to 2021 · Unity, C# and C++</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="work">
+  <h2>Selected work</h2>
+  <ul class="work">
+    <li><a href="portfolio.html#vr"><b>VR interaction patterns for surgical training</b></a><span>One way to learn every procedure step, reused across all simulations</span></li>
+    <li><a href="portfolio.html#dashboards"><b>Analytics dashboards for training data</b></a><span>Session data turned into views that trainees and instructors can read</span></li>
+    <li><a href="portfolio.html#system"><b>One design system across every product</b></a><span>Shared foundations and components for screens and VR</span></li>
+    <li><a href="portfolio.html#stores"><b>Self-serve stores for a freemium model</b></a><span>From a free sign-up to a paid subscription, with no sales call</span></li>
+    <li><a href="agents.html"><b>AI agents that turn business data into reports</b></a><span>Scheduled agents with read-only access, and a job-fit agent with evals</span></li>
+  </ul>
+  <p class="small" style="margin-top:12px"><a href="portfolio.html">See the full portfolio</a></p>
 </section>
 
 <section id="education">
-  <h2>Education</h2>
-  <div class="item"><div><h3>MSc Computer Science, Extended Reality</h3><p>University of Crete · Thesis “A Pattern-Driven Gamification Framework for Interaction and Visualization in Programmable Reality Environments” · Grade 10/10</p></div><span class="d">2021 – 2025</span></div>
-  <div class="item"><div><h3>BSc Computer Science</h3><p>University of Crete · Thesis “Big-Data Interaction with a Virtual Human inside VR” · Grade 10/10</p></div><span class="d">2016 – 2020</span></div>
-
-  <h2 style="margin-top:30px">Publications</h2>
-  <a class="pub" target="_blank" rel="noopener" href="https://scholar.google.com/scholar?q=%22The+Uncanny+Valley+in+medical+simulation-based+training%22"><b>The Uncanny Valley in medical simulation-based training: a visual summary</b><span>Grigoriou E., Kamarianakis M. N., Papagiannakis G. · arXiv, 2025</span> <em>First author</em></a>
-  <a class="pub" target="_blank" rel="noopener" href="https://scholar.google.com/scholar?q=%22A+Computational+Medical+XR+Discipline%22"><b>A Computational Medical XR Discipline</b><span>Papagiannakis G., Greenleaf W., Cole M., Zhang M., Grigoriou E. et al. · CGI 2024, Springer, 2025</span></a>
-  <a class="pub" target="_blank" rel="noopener" href="https://scholar.google.com/scholar?q=%22MAGES+4.0%22+medical+metaverse"><b>MAGES 4.0: Accelerating the World’s Transition to VR Training and Democratizing the Authoring of the Medical Metaverse</b><span>Zikas P. et al., incl. Grigoriou E. · IEEE Computer Graphics and Applications, 2023</span> <em>Cited by 41</em></a>
+  <h2>Education and research</h2>
+  <dl class="rows">
+    <dt>MSc Computer Science</dt><dd>Extended Reality, University of Crete, 2021 to 2025, grade 10/10</dd>
+    <dt>BSc Computer Science</dt><dd>University of Crete, 2016 to 2020, grade 10/10</dd>
+    <dt>Publications</dt><dd>First author on arXiv (2025), co-author in IEEE Computer Graphics and Applications (2023) and Springer (2025)</dd>
+  </dl>
 </section>
 
 <section id="skills">
-  <h2>Skills</h2>
-  <div class="tabs" role="tablist" id="tabs"></div>
-  <div class="tags" id="tags" role="tabpanel"></div>
+  <h2>Skills and languages</h2>
+  <dl class="rows">
+    <dt>Product</dt><dd>Strategy and roadmaps, OKRs and KPIs, Agile and Scrum, go-to-market, RFPs and proposals, client delivery, app store releases</dd>
+    <dt>Design</dt><dd>User research, usability testing, prototyping, design systems, Figma, Adobe Creative Suite, VR interaction design</dd>
+    <dt>Data and AI</dt><dd>AI agents and evals, Claude, Google Analytics 4, Power BI, Python, SQL</dd>
+    <dt>Engineering</dt><dd>C#, C++, JavaScript, .NET Core, REST APIs, Unity, Git</dd>
+    <dt>Tools</dt><dd>Jira, Confluence, Notion, HubSpot, Mailchimp</dd>
+    <dt>Languages</dt><dd>Greek native, English C2, German B1, learning French</dd>
+  </dl>
 </section>
 
-<section id="languages">
-  <h2>Languages</h2>
-  <div class="langs">
-    <div class="lang"><div class="top"><b>Greek</b><span class="lvl">Native</span></div><p>Mother tongue</p><div class="cefr" data-l="6"></div></div>
-    <div class="lang"><div class="top"><b>English</b><span class="lvl">C2</span></div><p>Fluent, my working language</p><div class="cefr" data-l="6"></div></div>
-    <div class="lang"><div class="top"><b>German</b><span class="lvl">B1</span></div><p>Extra classes for everyday life</p><div class="cefr" data-l="3"></div></div>
-    <div class="lang"><div class="top"><b>French</b><span class="lvl">Learning</span></div><p>I understand everyday speech</p><div class="cefr" data-l="1"></div></div>
-  </div>
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Always happy to talk product, MedTech and 3D. Write to <a href="mailto:grigeleni1998@gmail.com">grigeleni1998@gmail.com</a> or find me on <a href="https://www.linkedin.com/in/eleni-grigoriou98" target="_blank" rel="noopener">LinkedIn</a>.</p>
 </section>
 
-<div class="contact" id="contact">
-  <div><h2>Let's talk</h2><p>Always happy to talk product, MedTech and 3D. Feel free to reach out.</p></div>
-  <div class="btns">
-    <a class="btn" href="mailto:grigeleni1998@gmail.com">Email me</a>
-    <button class="btn ghost" id="copy">Copy email</button>
-    <a class="btn ghost" href="https://www.linkedin.com/in/eleni-grigoriou98" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn ghost" href="portfolio.html">Portfolio</a>
-  </div>
-</div>
-
-<footer>Eleni Grigoriou · Geneva, Switzerland</footer>
+<footer><span>Eleni Grigoriou · Geneva, Switzerland</span></footer>
 </main>
-<div id="toast">Email copied</div>
-
-<script>
-const skills={
- "Product":["Product strategy","Roadmapping","Prioritisation","OKRs & KPIs","Agile / Scrum","Go-to-market","Stakeholder management","Enterprise client delivery","Release management","App store releases (Google Play, App Store, Meta Quest)","Market research","Proposals and RFP responses","Partner and reseller programmes","Contracts (NDA, DPA)"],
- "Design & UX":["User research","Usability testing","Wireframing","Prototyping","Design systems","Figma","Adobe Creative Suite","VR interaction design"],
- "Tools":["Jira","Confluence","Asana","Monday.com","MS Project","Notion","HubSpot","Mailchimp","LinkedIn Sales Navigator","Odoo"],
- "Marketing & media":["Website design and build (oramavr.com)","Google Ads","LinkedIn Ads","Social media content","Marketing visuals","AI image generation","Video editing","Final Cut Pro","DaVinci Resolve","Premiere Pro"],
- "AI":["Building AI agents","AI workflows for product and management tasks","Testing AI agents","Prompt writing","Claude","ChatGPT","Mistral (local, open-source)","Ollama","LM Studio"],
- "Engineering":["C#","C++","Java","Python","JavaScript / TypeScript","SQL","Angular",".NET Core","REST APIs","Git"],
- "Data & Cloud":["Google Analytics 4 (GA4 API)","Power BI","Spark","Hadoop","Pandas","Docker","AWS","MySQL","SQL Server"],
- "XR & 3D":["Unity","VR / AR","OpenXR","OpenGL","MAGES SDK"]
-};
-const tabs=document.getElementById("tabs"),tags=document.getElementById("tags");
-Object.keys(skills).forEach((k,i)=>{
-  const b=document.createElement("button");b.textContent=k;b.setAttribute("role","tab");b.setAttribute("aria-selected",i===0);
-  b.onclick=()=>{tabs.querySelectorAll("button").forEach(x=>x.setAttribute("aria-selected",x===b));show(k)};
-  tabs.appendChild(b);
-});
-function show(k){tags.innerHTML=skills[k].map(s=>`<span>${s.replace(/&/g,"&amp;")}</span>`).join("")}
-show("Product");
-
-document.querySelectorAll(".cefr").forEach(c=>{const l=+c.dataset.l;c.innerHTML=Array.from({length:6},(_,i)=>`<i class="${i<l?"f":""}"></i>`).join("")});
-
-const bar=document.getElementById("bar"),head=document.querySelector("header");
-const links=[...bar.querySelectorAll('nav a[href^="#"]')],secs=links.map(a=>document.querySelector(a.getAttribute("href")));
-function onScroll(){
-  bar.classList.toggle("show",head.getBoundingClientRect().bottom<0);
-  let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.35)cur=i});
-  links.forEach((a,i)=>a.classList.toggle("on",i===cur));
-}
-addEventListener("scroll",onScroll,{passive:true});onScroll();
-
-document.getElementById("copy").onclick=async()=>{
-  const t=document.getElementById("toast");
-  try{await navigator.clipboard.writeText("grigeleni1998@gmail.com");t.textContent="Email copied"}catch(e){t.textContent="grigeleni1998@gmail.com"}
-  t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800);
-};
-
-
-addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));
-</script>
 </body>
 </html>
