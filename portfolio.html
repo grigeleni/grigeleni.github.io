@@ -175,6 +175,20 @@ figure{border-radius:4px}
 /* One simple font family 2026-12-03 */
 h1,h2,h3{font-weight:700;letter-spacing:-.005em}
 .eyebrow,.num{text-transform:none;letter-spacing:0;font-size:.92rem;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 18px;margin-top:28px}
+.cards a{display:block;color:var(--text);text-decoration:none}
+.cards img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:4px;background:#fff}
+.cards img.sq{object-fit:contain;object-position:center}
+.cards b{display:block;font-weight:600;font-size:.95rem;line-height:1.35;margin-top:8px}
+.cards a:hover b{text-decoration:underline;text-underline-offset:3px}
+.also{margin:18px 0 0;color:var(--muted);font-size:.93rem}
+figure.lead{padding:0;background:none;border:0;margin:18px 0 22px}
+figure.lead img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
+figure.lead figcaption{margin-top:8px}
+@media (max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.cards{grid-template-columns:1fr}}
+.work a.wide{grid-column:1/-1}
+.work a.wide img{aspect-ratio:16/9}
 </style>
 </head>
 <body>
@@ -196,30 +210,99 @@ h1,h2,h3{font-weight:700;letter-spacing:-.005em}
 <section class="intro">
   <p class="eyebrow">Design portfolio</p>
   <h1>Designing complex software that people learn by doing</h1>
-  <p class="lead">I spent four years designing the products at ORamaVR, a Geneva company that makes training software for surgeons and other clinicians, before leading its product management. Below are seven pieces of work, six that shaped how the products look and behave today and one brand identity of my own. I work in Figma and the Adobe Creative Suite, and I have a computer science background, so I design with engineering from the first sketch.</p>
-  <p class="note">Product screens are covered by client confidentiality, so case studies 01 to 04 use diagrams to describe structure and process. Case study 05 is a brand identity I designed for myself, 06, from my MSc research, shows the real visuals, and 07 shows a visual refresh of real product screens. I am happy to walk through the real work in a conversation.</p>
+  <p class="lead">I spent four years designing the products at ORamaVR, a Geneva company that makes training software for surgeons and other clinicians, before leading its product management. These are the pieces of work that shaped how the products look and behave today. I work in Figma and the Adobe Creative Suite, and I have a computer science background, so I design with engineering from the first sketch.</p>
+  <p class="note">Client screens are confidential. The images here are public pages, product screens redrawn with example data, or my own research. Where neither was possible, a diagram shows the structure.</p>
 
-  <div class="toc">
-    <a href="#vr"><small>01</small><b>VR interaction patterns for surgical training</b></a>
-    <a href="#dashboards"><small>02</small><b>Analytics dashboards for training data</b></a>
-    <a href="#system"><small>03</small><b>One design system across every product</b></a>
-    <a href="#stores"><small>04</small><b>Self-serve stores for a freemium model</b></a>
-    <a href="#brand"><small>05</small><b>A personal brand identity</b></a>
-    <a href="#patterns"><small>06</small><b>Pattern-driven feedback for XR training</b></a>
-    <a href="#vrui"><small>07</small><b>UI in VR: session analytics, replay and the authoring panel</b></a>
-    <a href="#more"><small>+</small><b>More work: website, dashboards, design proposals and video</b></a>
-    <a href="agents.html"><small>AI</small><b>AI agents: daily reports, a job-fit agent with evals and a live dashboard</b></a>
+  <div class="cards">
+    <a href="#vrui"><img src="img/vrui-report.webp" alt="" width="1600" height="1000"><b>UI in VR: session report, replay and the authoring panel</b></a>
+    <a href="#website"><img src="img/work-web-home.webp" alt="" width="1200" height="750"><b>The company website, oramavr.com</b></a>
+    <a href="#vr"><img src="img/claude-monitor.webp" alt="" width="1600" height="1000"><b>VR interaction patterns for surgical training</b></a>
+    <a href="#system"><img src="img/claude-vrkit-1.webp" alt="" width="1600" height="1000"><b>One design system across every product</b></a>
+    <a href="#stores"><img src="img/work-web-pricing.webp" alt="" width="1200" height="750"><b>Pricing and self-serve stores</b></a>
+    <a href="#dashboards"><img src="img/work-analytics.webp" alt="" width="1569" height="944"><b>Analytics dashboards for training data</b></a>
   </div>
+  <p class="also">There is also <a href="#patterns">my MSc research on feedback in XR training</a>, <a href="#more">campaign visuals, design proposals and video</a>, <a href="#brand">a personal brand identity</a> and the <a href="agents.html">AI agents</a> write-up.</p>
 </section>
 
-<article id="vr">
+<article id="vrui">
   <span class="num">Case study 01</span>
+  <h2>UI in VR: session analytics, replay and the authoring panel</h2>
+  <ul class="meta">
+    <li><b>Role</b> Product designer</li>
+    <li><b>Platform</b> VR headsets and the Unity editor</li>
+    <li><b>Product</b> VR training SDK</li>
+  </ul>
+  <figure class="lead"><img src="img/vrui-report.webp" alt="Session report in VR with total score, tabs and a score per action" width="1600" height="1000"><figcaption>The in-headset session report, with example data.</figcaption></figure>
+
+  <h3>The problem</h3>
+  <p>A trainee finishes a simulated operation with a headset on, so the results have to be read in VR, at arm's length, with a controller instead of a mouse. On the other side, the people who build simulations needed one place inside Unity to set what gets measured, how it is scored and what counts as an error, without writing code for each case.</p>
+
+  <h3>What I did</h3>
+  <ul class="pts">
+    <li>Designed the in-headset session report, with the total score and time always visible and tabs for events, errors, objectives and a per-action report.</li>
+    <li>Used large type, high contrast and a coloured outline and score bar for weak actions, so a trainee sees what to practise again at a glance.</li>
+    <li>Designed the end-of-operation panel with restart and exit, and the replay flow with playback speed for watching a recorded session again.</li>
+    <li>Designed the authoring panel in the Unity editor, from getting started and project analytics to error rules and the AI Assistant that writes code for simulation actions.</li>
+  </ul>
+
+  <h3>In the headset</h3>
+  <div class="gallery shots">
+    <figure><a href="img/vrui-report.webp" target="_blank" rel="noopener"><img src="img/vrui-report.webp" alt="Session overview in VR with total score, tabs and a score per action" loading="lazy" width="1600" height="1000"></a><figcaption><b>Session report</b>Score per action, weak ones outlined</figcaption></figure>
+    <figure><a href="img/vrui-error.webp" target="_blank" rel="noopener"><img src="img/vrui-error.webp" alt="Error list in VR with the details of the selected error" loading="lazy" width="1600" height="1000"></a><figcaption><b>Error details</b>Pick an error to see what went wrong</figcaption></figure>
+    <figure><a href="img/vrui-end.webp" target="_blank" rel="noopener"><img src="img/vrui-end.webp" alt="End of operation panel in VR with the event list, restart and exit" loading="lazy" width="1600" height="1000"></a><figcaption><b>End of operation</b>Review, then restart or exit</figcaption></figure>
+    <figure><a href="img/vrui-replay.webp" target="_blank" rel="noopener"><img src="img/vrui-replay.webp" alt="Recording list in VR with a replay button" loading="lazy" width="1600" height="1000"></a><figcaption><b>Replay</b>Watch a recorded session again</figcaption></figure>
+  </div>
+
+  <h3>In the Unity editor</h3>
+  <div class="gallery shots">
+    <figure><a href="img/panel-start.webp" target="_blank" rel="noopener"><img src="img/panel-start.webp" alt="Getting started page of the authoring panel in the Unity editor" loading="lazy" width="1600" height="1000"></a><figcaption><b>Getting started</b>First steps for a new project</figcaption></figure>
+    <figure><a href="img/panel-jaria.webp" target="_blank" rel="noopener"><img src="img/panel-jaria.webp" alt="The AI Assistant answering with code for a tool action" loading="lazy" width="1600" height="1000"></a><figcaption><b>AI Assistant</b>Writes the code for simulation actions</figcaption></figure>
+    <figure><a href="img/panel-objectives.webp" target="_blank" rel="noopener"><img src="img/panel-objectives.webp" alt="Project analytics, choosing an objective type" loading="lazy" width="1600" height="1000"></a><figcaption><b>Objectives</b>Set what the trainee must achieve</figcaption></figure>
+    <figure><a href="img/panel-errors.webp" target="_blank" rel="noopener"><img src="img/panel-errors.webp" alt="Adding a new error rule for an action" loading="lazy" width="1600" height="1000"></a><figcaption><b>Error rules</b>Define errors without writing code</figcaption></figure>
+  </div>
+  <p style="font-size:.84rem;color:var(--muted)">A 2026 visual refresh of the shipped screens, redrawn for this portfolio with example data. The layout and flows are the ones in the product.</p>
+
+  <div class="out">
+    <div><b>Readable in VR</b><span>Large type and colour cues work at headset distance.</span></div>
+    <div><b>No code</b><span>Authors set scoring, objectives and errors in the panel.</span></div>
+    <div><b>AI built in</b><span>The AI Assistant answers questions and writes action code inside Unity.</span></div>
+  </div>
+</article>
+
+<article id="website">
+  <span class="num">Case study 02</span>
+  <h2>The company website, oramavr.com</h2>
+  <ul class="meta">
+    <li><b>Role</b> Designer and developer</li>
+    <li><b>Built with</b> HTML, CSS, JavaScript, Google Analytics 4</li>
+  </ul>
+  <figure class="lead"><figcaption>The live homepage. Open it to see the site as it is today.</figcaption></figure>
+
+  <h3>What I did</h3>
+  <ul class="pts">
+    <li>Designed and built the site myself, and keep it up to date with every product and pricing change.</li>
+    <li>Wrote and designed one page per product for clinical buyers, and an interactive pricing guide in three currencies for the 2026 pricing launch.</li>
+    <li>Track traffic through a daily Google Analytics 4 export and a dashboard I automated in Python.</li>
+  </ul>
+  <h3>More pages</h3>
+  <div class="work">
+    <a href="https://oramavr.com/" target="_blank" rel="noopener"><img src="img/work-web-home.webp" alt="The oramavr.com homepage" loading="lazy" width="1200" height="750"><span><b>oramavr.com</b>Designed, built and maintained in HTML, CSS and JavaScript</span></a>
+    <a href="https://oramavr.com/vtc" target="_blank" rel="noopener"><img src="img/work-web-vtc.webp" alt="The Virtual Training Center product page" loading="lazy" width="1200" height="750"><span><b>Product pages</b>One page per product, written and designed for clinical buyers</span></a>
+    <a href="https://oramavr.com/vtc-pricing" target="_blank" rel="noopener"><img src="img/work-web-pricing.webp" alt="The VTC pricing guide with a currency switch" loading="lazy" width="1200" height="750"><span><b>Pricing guide</b>Interactive prices in three currencies for the 2026 pricing launch</span></a>
+  </div>
+
+  
+</article>
+
+<article id="vr">
+  <span class="num">Case study 03</span>
   <h2>VR interaction patterns for surgical training</h2>
   <ul class="meta">
     <li><b>Role</b> Product Manager &amp; UI/UX</li>
     <li><b>When</b> 2022 to 2023</li>
     <li><b>Platform</b> VR headsets, Unity</li>
   </ul>
+  <figure class="lead"><img src="img/claude-monitor.webp" alt="Before and after of the in-headset progress panel for a surgical procedure" width="1600" height="1000"><figcaption>A design proposal for the in-headset progress panel, showing each procedure step. Before and after.</figcaption></figure>
 
   <h3>The problem</h3>
   <p>Every surgical simulation teaches a procedure step by step, such as picking up an instrument, cutting, inserting and checking. Early simulations solved each of these moments in their own way, so trainees had to relearn the controls in every module, and every new simulation meant designing the same things again.</p>
@@ -263,71 +346,18 @@ h1,h2,h3{font-weight:700;letter-spacing:-.005em}
     <div><b>Still in use</b><span>The patterns are still the base of the product line today.</span></div>
     <div><b>Faster to build</b><span>New simulations reuse the patterns instead of new designs.</span></div>
   </div>
-  <p style="margin-top:14px">My MSc research took this further and turned the patterns into a no-code system. See <a href="#patterns">case study 06</a>.</p>
-</article>
-
-<article id="dashboards">
-  <span class="num">Case study 02</span>
-  <h2>Analytics dashboards for training data</h2>
-  <ul class="meta">
-    <li><b>Role</b> UI/UX &amp; Cloud Developer</li>
-    <li><b>When</b> 2021 to 2022</li>
-    <li><b>Platform</b> Web (HTML, CSS, JavaScript, .NET Core)</li>
-  </ul>
-
-  <h3>The problem</h3>
-  <p>Every training session in VR records each step, each mistake, the timing and the score. The data was complete, but the two people who needed it could not read it. The trainee wanted to know how they did, and the instructor wanted to know who needed help and with what.</p>
-
-  <h3>What I did</h3>
-  <ul class="pts">
-    <li>Talked to instructors and trainees to find the questions each of them actually asks after a session.</li>
-    <li>Organised the raw session data into three levels, from one session to one trainee over time to a whole group.</li>
-    <li>Designed and built the web dashboards myself, and ran usability tests to refine them.</li>
-    <li>Built the REST APIs behind them, so design and data structure were decided together.</li>
-  </ul>
-
-  <figure>
-    <svg viewBox="0 0 720 200" role="img" aria-label="Raw session data is organised into three levels: a single session, a trainee over time, and a whole group">
-      <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#1f4e79"/></marker></defs>
-      <g font-family="'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="14">
-        <rect x="10" y="40" width="150" height="120" rx="10" fill="#fff" stroke="#c9d6e4"/>
-        <text x="85" y="66" text-anchor="middle" font-weight="600" fill="#1c2430">Session data</text>
-        <g fill="#c9d6e4"><rect x="30" y="82" width="110" height="7" rx="3"/><rect x="30" y="98" width="86" height="7" rx="3"/><rect x="30" y="114" width="100" height="7" rx="3"/><rect x="30" y="130" width="70" height="7" rx="3"/></g>
-        <path d="M160 100H206" stroke="#1f4e79" stroke-width="1.6" marker-end="url(#a2)"/>
-        <rect x="210" y="40" width="150" height="120" rx="10" fill="#fff" stroke="#c9d6e4"/>
-        <text x="285" y="66" text-anchor="middle" font-weight="600" fill="#1c2430">One session</text>
-        <text x="285" y="88" text-anchor="middle" font-size="12" fill="#5d6878">steps, errors, time</text>
-        <g fill="#1f4e79"><rect x="235" y="128" width="16" height="14" rx="2" opacity=".35"/><rect x="257" y="116" width="16" height="26" rx="2" opacity=".5"/><rect x="279" y="104" width="16" height="38" rx="2" opacity=".7"/><rect x="301" y="110" width="16" height="32" rx="2" opacity=".6"/><rect x="323" y="98" width="16" height="44" rx="2"/></g>
-        <path d="M360 100H406" stroke="#1f4e79" stroke-width="1.6" marker-end="url(#a2)"/>
-        <rect x="410" y="40" width="150" height="120" rx="10" fill="#fff" stroke="#c9d6e4"/>
-        <text x="485" y="66" text-anchor="middle" font-weight="600" fill="#1c2430">Trainee over time</text>
-        <text x="485" y="88" text-anchor="middle" font-size="12" fill="#5d6878">progress, weak steps</text>
-        <polyline points="430,140 460,130 490,132 520,112 545,102" fill="none" stroke="#1f4e79" stroke-width="2.2"/>
-        <path d="M560 100H606" stroke="#1f4e79" stroke-width="1.6" marker-end="url(#a2)"/>
-        <rect x="610" y="40" width="100" height="120" rx="10" fill="#eaf1f8" stroke="#1f4e79"/>
-        <text x="660" y="66" text-anchor="middle" font-weight="600" fill="#1f4e79">Group</text>
-        <text x="660" y="88" text-anchor="middle" font-size="12" fill="#1f4e79">who needs help</text>
-        <g fill="#1f4e79"><circle cx="635" cy="112" r="5"/><circle cx="655" cy="112" r="5" opacity=".5"/><circle cx="675" cy="112" r="5"/><circle cx="645" cy="132" r="5" opacity=".5"/><circle cx="665" cy="132" r="5" fill="#b94a48"/><circle cx="685" cy="132" r="5" opacity=".5"/></g>
-      </g>
-    </svg>
-    <figcaption>Three levels of detail, each answering one person's question, instead of one screen with everything on it.</figcaption>
-  </figure>
-
-  <div class="out">
-    <div><b>Readable</b><span>Each view answers one clear question.</span></div>
-    <div><b>Tested</b><span>Refined through usability tests with real users.</span></div>
-    <div><b>Built to ship</b><span>I designed and coded it, so nothing was lost in handoff.</span></div>
-  </div>
+  <p style="margin-top:14px">My MSc research took this further and turned the patterns into a no-code system. See <a href="#patterns">case study 07</a>.</p>
 </article>
 
 <article id="system">
-  <span class="num">Case study 03</span>
+  <span class="num">Case study 04</span>
   <h2>One design system across every product</h2>
   <ul class="meta">
     <li><b>Role</b> Senior Product &amp; UI/UX Manager</li>
     <li><b>When</b> 2023 to 2024</li>
     <li><b>Tools</b> Figma, Adobe Creative Suite</li>
   </ul>
+  <figure class="lead"><img src="img/claude-vrkit-1.webp" alt="Welcome menu and a step card from a VR training UI kit" width="1600" height="1000"><figcaption>VR training UI kit, eleven screens in English and German.</figcaption></figure>
 
   <h3>The problem</h3>
   <p>The product family grew to an authoring tool, a cloud-based virtual training centre, a library of surgical simulations and the website. Each had grown its own look, which made the products feel unrelated and slowed down every design and build.</p>
@@ -374,13 +404,14 @@ h1,h2,h3{font-weight:700;letter-spacing:-.005em}
 </article>
 
 <article id="stores">
-  <span class="num">Case study 04</span>
+  <span class="num">Case study 05</span>
   <h2>Self-serve stores for a freemium model</h2>
   <ul class="meta">
     <li><b>Role</b> Product lead and designer</li>
     <li><b>Platform</b> Web, customer portal</li>
     <li><b>Model</b> Free tier, then monthly or annual subscriptions</li>
   </ul>
+  <figure class="lead"><a href="https://oramavr.com/vtc-pricing" target="_blank" rel="noopener"><img src="img/work-web-pricing.webp" alt="The pricing guide on oramavr.com with a currency switch" width="1200" height="750"></a><figcaption>The public pricing guide on oramavr.com, built for the 2026 pricing launch.</figcaption></figure>
 
   <h3>The problem</h3>
   <p>Buying our software used to mean a sales call and a contract, even for a small team that only wanted to try it. We wanted people to start for free, see the value on their own and upgrade when they were ready, without ever needing to talk to sales.</p>
@@ -430,8 +461,137 @@ h1,h2,h3{font-weight:700;letter-spacing:-.005em}
   </div>
 </article>
 
+<article id="dashboards">
+  <span class="num">Case study 06</span>
+  <h2>Analytics dashboards for training data</h2>
+  <ul class="meta">
+    <li><b>Role</b> UI/UX &amp; Cloud Developer</li>
+    <li><b>When</b> 2021 to 2022</li>
+    <li><b>Platform</b> Web (HTML, CSS, JavaScript, .NET Core)</li>
+  </ul>
+  <figure class="lead"><a href="img/work-analytics.webp" target="_blank" rel="noopener"><img src="img/work-analytics.webp" alt="Training analytics dashboard with totals, sessions, scores and errors over time, and a top scores table" width="1569" height="944"></a><figcaption>The training analytics dashboard in the customer portal, shown with test data.</figcaption></figure>
+  <figure class="lead"><a href="img/work-analytics-wireframes.webp" target="_blank" rel="noopener"><img src="img/work-analytics-wireframes.webp" alt="Two low-fidelity wireframes of the supervisor overview in Figma" width="1090" height="337" loading="lazy"></a><figcaption>Where it started. Low-fidelity wireframes of the supervisor overview in Figma, choosing a session or a user before loading the analytics.</figcaption></figure>
+
+  <h3>The problem</h3>
+  <p>Every training session in VR records each step, each mistake, the timing and the score. The data was complete, but the two people who needed it could not read it. The trainee wanted to know how they did, and the instructor wanted to know who needed help and with what.</p>
+
+  <h3>What I did</h3>
+  <ul class="pts">
+    <li>Talked to instructors and trainees to find the questions each of them actually asks after a session.</li>
+    <li>Organised the raw session data into three levels, from one session to one trainee over time to a whole group.</li>
+    <li>Designed and built the web dashboards myself, and ran usability tests to refine them.</li>
+    <li>Built the REST APIs behind them, so design and data structure were decided together.</li>
+  </ul>
+
+  <figure>
+    <svg viewBox="0 0 720 200" role="img" aria-label="Raw session data is organised into three levels: a single session, a trainee over time, and a whole group">
+      <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#1f4e79"/></marker></defs>
+      <g font-family="'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="14">
+        <rect x="10" y="40" width="150" height="120" rx="10" fill="#fff" stroke="#c9d6e4"/>
+        <text x="85" y="66" text-anchor="middle" font-weight="600" fill="#1c2430">Session data</text>
+        <g fill="#c9d6e4"><rect x="30" y="82" width="110" height="7" rx="3"/><rect x="30" y="98" width="86" height="7" rx="3"/><rect x="30" y="114" width="100" height="7" rx="3"/><rect x="30" y="130" width="70" height="7" rx="3"/></g>
+        <path d="M160 100H206" stroke="#1f4e79" stroke-width="1.6" marker-end="url(#a2)"/>
+        <rect x="210" y="40" width="150" height="120" rx="10" fill="#fff" stroke="#c9d6e4"/>
+        <text x="285" y="66" text-anchor="middle" font-weight="600" fill="#1c2430">One session</text>
+        <text x="285" y="88" text-anchor="middle" font-size="12" fill="#5d6878">steps, errors, time</text>
+        <g fill="#1f4e79"><rect x="235" y="128" width="16" height="14" rx="2" opacity=".35"/><rect x="257" y="116" width="16" height="26" rx="2" opacity=".5"/><rect x="279" y="104" width="16" height="38" rx="2" opacity=".7"/><rect x="301" y="110" width="16" height="32" rx="2" opacity=".6"/><rect x="323" y="98" width="16" height="44" rx="2"/></g>
+        <path d="M360 100H406" stroke="#1f4e79" stroke-width="1.6" marker-end="url(#a2)"/>
+        <rect x="410" y="40" width="150" height="120" rx="10" fill="#fff" stroke="#c9d6e4"/>
+        <text x="485" y="66" text-anchor="middle" font-weight="600" fill="#1c2430">Trainee over time</text>
+        <text x="485" y="88" text-anchor="middle" font-size="12" fill="#5d6878">progress, weak steps</text>
+        <polyline points="430,140 460,130 490,132 520,112 545,102" fill="none" stroke="#1f4e79" stroke-width="2.2"/>
+        <path d="M560 100H606" stroke="#1f4e79" stroke-width="1.6" marker-end="url(#a2)"/>
+        <rect x="610" y="40" width="100" height="120" rx="10" fill="#eaf1f8" stroke="#1f4e79"/>
+        <text x="660" y="66" text-anchor="middle" font-weight="600" fill="#1f4e79">Group</text>
+        <text x="660" y="88" text-anchor="middle" font-size="12" fill="#1f4e79">who needs help</text>
+        <g fill="#1f4e79"><circle cx="635" cy="112" r="5"/><circle cx="655" cy="112" r="5" opacity=".5"/><circle cx="675" cy="112" r="5"/><circle cx="645" cy="132" r="5" opacity=".5"/><circle cx="665" cy="132" r="5" fill="#b94a48"/><circle cx="685" cy="132" r="5" opacity=".5"/></g>
+      </g>
+    </svg>
+    <figcaption>Three levels of detail, each answering one person's question, instead of one screen with everything on it.</figcaption>
+  </figure>
+
+  <div class="out">
+    <div><b>Readable</b><span>Each view answers one clear question.</span></div>
+    <div><b>Tested</b><span>Refined through usability tests with real users.</span></div>
+    <div><b>Built to ship</b><span>I designed and coded it, so nothing was lost in handoff.</span></div>
+  </div>
+</article>
+
+<article id="patterns">
+  <span class="num">Case study 07 · MSc research</span>
+  <h2>Pattern-driven feedback for XR training</h2>
+  <ul class="meta">
+    <li><b>Role</b> Researcher and designer</li>
+    <li><b>When</b> 2025</li>
+    <li><b>Where</b> University of Crete, MSc thesis, grade 10/10</li>
+  </ul>
+
+  <h3>The problem</h3>
+  <p>In XR training, every hint, highlight and reward was scripted by hand, separately for every scenario. Instructors depended on developers for each change, the same feedback looked different from one scenario to the next, and nothing could be reused.</p>
+
+  <h3>What I did</h3>
+  <ul class="pts">
+    <li>Brought together interaction patterns (what the trainee does) and visualization patterns (what the trainee sees) into one model, with gamification on top to keep trainees motivated.</li>
+    <li>Gave every action a default set of visual cues, for example Insert shows a ghost of the target, an arrow and a label.</li>
+    <li>Designed four new interaction patterns (Activate, Trajectory, Question, Choice) and two new visual ones (motion and progress indicators).</li>
+    <li>Designed a gamification panel inside the authoring tool, so authors pick and adjust feedback visually instead of writing code.</li>
+  </ul>
+
+  <div class="gallery">
+    <figure><img src="img/pattern-insert.webp" alt="Insert pattern: a ghost of the part shows where it goes, with arrows and a label" loading="lazy" width="520" height="520"><figcaption><b>Insert</b>Ghost, arrow, label</figcaption></figure>
+    <figure><img src="img/pattern-use.webp" alt="Use pattern: a tool and its target, with a rotation cue" loading="lazy" width="520" height="520"><figcaption><b>Use</b>Ghost, arrow, label</figcaption></figure>
+    <figure><img src="img/pattern-remove.webp" alt="Remove pattern: a part detaches with a label" loading="lazy" width="520" height="520"><figcaption><b>Remove</b>Ghost, label</figcaption></figure>
+    <figure><img src="img/pattern-activate.webp" alt="Activate pattern: a switch with its current state shown" loading="lazy" width="520" height="520"><figcaption><b>Activate</b>New pattern</figcaption></figure>
+    <figure><img src="img/pattern-trajectory.webp" alt="Trajectory pattern: a curved line guides a continuous movement" loading="lazy" width="512" height="512"><figcaption><b>Trajectory</b>New pattern</figcaption></figure>
+    <figure><img src="img/pattern-question.webp" alt="Question pattern: a question with two answer options" loading="lazy" width="520" height="520"><figcaption><b>Question</b>New pattern</figcaption></figure>
+    <figure><img src="img/pattern-choice.webp" alt="Choice pattern: the trainee chooses between two paths" loading="lazy" width="520" height="520"><figcaption><b>Choice</b>New pattern</figcaption></figure>
+  </div>
+  <p style="font-size:.84rem;color:var(--muted)">Each action in a procedure comes with its own set of visual cues, the same in every scenario.</p>
+
+  <div class="out">
+    <div><b>1 day to 2 minutes</b><span>Time to set up the feedback for one step, compared with scripting it by hand.</span></div>
+    <div><b>150 lines to 0</b><span>Lines of code an author needs to write.</span></div>
+    <div><b>Reusable</b><span>The same feedback profiles work across scenarios.</span></div>
+  </div>
+</article>
+
+<article id="more">
+  <span class="num">More work</span>
+  <h2>Campaign visuals, design proposals and video</h2>
+  <p>Alongside the products I design the visuals for our campaigns and events, set up the reporting the team uses every week, prototype interfaces and produce video for our channels.</p>
+
+  <h3>Campaign visuals</h3>
+  <div class="work">
+    <a href="img/visual-summit.webp" target="_blank" rel="noopener"><img src="img/visual-summit.webp" alt="Key visual with the AI assistant JARIA beside a trainee in a VR headset" loading="lazy" width="1600" height="954"><span><b>Event key visual</b>Augmented Enterprise Summit, Atlanta, October 2026</span></a>
+    <a href="img/visual-holiday-2025.webp" target="_blank" rel="noopener"><img src="img/visual-holiday-2025.webp" alt="Holiday visual with a VR headset showing a surgical simulation by a fireplace" loading="lazy" width="1344" height="768"><span><b>Holiday campaign 2025</b>LinkedIn post</span></a>
+    <a href="img/visual-holiday-card.webp" target="_blank" rel="noopener"><img src="img/visual-holiday-card.webp" alt="Holiday card with scenes from the VR simulations inside glass ornaments" loading="lazy" width="1000" height="1497"><span><b>Holiday card</b>Scenes from our simulations inside glass ornaments</span></a>
+    <a href="img/visual-holiday-nxt.webp" target="_blank" rel="noopener"><img src="img/visual-holiday-nxt.webp" alt="Holiday card announcing a new product release, with a ribbon tree around the product icon" loading="lazy" width="1600" height="1041"><span><b>Product teaser card</b>A holiday card that announced the next product release</span></a>
+    <a class="wide" href="img/visual-photoshop-process.webp" target="_blank" rel="noopener"><img src="img/visual-photoshop-process.webp" alt="Photoshop with a holiday scene built from simulation avatars and layers" loading="lazy" width="1600" height="999"><span><b>Behind the scenes</b>Building a holiday visual in Photoshop from our simulation avatars</span></a>
+  </div>
+
+  <h3>Reporting dashboards</h3>
+  <div class="work">
+    <a href="img/work-dashboard.webp" target="_blank" rel="noopener"><img src="img/work-dashboard.webp" alt="A website traffic dashboard with sessions, sources and channels, shown with demo data" loading="lazy" width="1200" height="658"><span><b>Website traffic dashboard</b>Fed by a daily Google Analytics 4 export I automated in Python. Shown with demo data.</span></a>
+    <a href="https://oramavr.com/sim-publisher-revenue?price=2000&amp;inst=100&amp;growth=25&amp;sub=150000" target="_blank" rel="noopener"><img src="img/work-publisher.webp" alt="An interactive revenue calculator for simulation publishers, with a yearly chart" loading="lazy" width="1200" height="750"><span><b>Publisher revenue calculator</b>Interactive page where partners see what publishing a simulation could earn them, and when it covers their own subscription</span></a>
+  </div>
+
+  <h3>Design proposals</h3>
+  <p>I turn a design idea into an interactive proposal the team can click through: real states, before and after views, and the exact colours and sizes engineering needs to build it. Both proposals below are for VR training screens.</p>
+  <div class="work">
+    <a href="img/claude-monitor.webp" target="_blank" rel="noopener"><img src="img/claude-monitor.webp" alt="Before and after of an in-headset operation progress panel" loading="lazy" width="1600" height="1000"><span><b>Action monitor refresh</b>Before and after of the in-headset progress panel, with every state and the build tokens</span></a>
+    <a href="img/claude-vrkit-1.webp" target="_blank" rel="noopener"><img src="img/claude-vrkit-1.webp" alt="Welcome menu and a step card for a VR training course" loading="lazy" width="1600" height="1000"><span><b>VR training UI kit</b>Eleven VR screens in English and German, from the welcome menu to the AI Assistant chat</span></a>
+    <a href="img/claude-vrkit-2.webp" target="_blank" rel="noopener"><img src="img/claude-vrkit-2.webp" alt="Patient checklist and a multiple-choice question in VR" loading="lazy" width="1600" height="1000"><span><b>Checklists and questions</b>Interactive states for the patient check and the in-headset quiz</span></a>
+  </div>
+
+  <h3>Video</h3>
+  <div class="work">
+    <a class="vid" href="https://www.youtube.com/watch?v=zusPx0gyXUE" target="_blank" rel="noopener"><img src="img/work-yt-zusPx0gyXUE.webp" alt="ORamaVR in 30 seconds, video thumbnail" loading="lazy" width="480" height="360"><span><b>ORamaVR in 30 seconds</b>Company video on YouTube</span></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=CRpzf1ODJro" target="_blank" rel="noopener"><img src="img/work-yt-CRpzf1ODJro.webp" alt="Platform overview video thumbnail" loading="lazy" width="480" height="360"><span><b>Platform overview</b>Company video on YouTube</span></a>
+  </div>
+</article>
+
 <article id="brand">
-  <span class="num">Case study 05 · Personal project</span>
+  <span class="num">Personal project</span>
   <h2>A personal brand identity</h2>
   <ul class="meta">
     <li><b>Role</b> Designer</li>
@@ -583,121 +743,6 @@ h1,h2,h3{font-weight:700;letter-spacing:-.005em}
     <div><b>One system</b><span>Logo, colour, type and icons all come from the same grid.</span></div>
     <div><b>A clear signature</b><span>The stack of tiles makes it recognisable at any size.</span></div>
     <div><b>Ready to reuse</b><span>Templates make new posts and documents quick to produce.</span></div>
-  </div>
-</article>
-
-<article id="patterns">
-  <span class="num">Case study 06 · MSc research</span>
-  <h2>Pattern-driven feedback for XR training</h2>
-  <ul class="meta">
-    <li><b>Role</b> Researcher and designer</li>
-    <li><b>When</b> 2025</li>
-    <li><b>Where</b> University of Crete, MSc thesis, grade 10/10</li>
-  </ul>
-
-  <h3>The problem</h3>
-  <p>In XR training, every hint, highlight and reward was scripted by hand, separately for every scenario. Instructors depended on developers for each change, the same feedback looked different from one scenario to the next, and nothing could be reused.</p>
-
-  <h3>What I did</h3>
-  <ul class="pts">
-    <li>Brought together interaction patterns (what the trainee does) and visualization patterns (what the trainee sees) into one model, with gamification on top to keep trainees motivated.</li>
-    <li>Gave every action a default set of visual cues, for example Insert shows a ghost of the target, an arrow and a label.</li>
-    <li>Designed four new interaction patterns (Activate, Trajectory, Question, Choice) and two new visual ones (motion and progress indicators).</li>
-    <li>Designed a gamification panel inside the authoring tool, so authors pick and adjust feedback visually instead of writing code.</li>
-  </ul>
-
-  <div class="gallery">
-    <figure><img src="img/pattern-insert.webp" alt="Insert pattern: a ghost of the part shows where it goes, with arrows and a label" loading="lazy" width="520" height="520"><figcaption><b>Insert</b>Ghost, arrow, label</figcaption></figure>
-    <figure><img src="img/pattern-use.webp" alt="Use pattern: a tool and its target, with a rotation cue" loading="lazy" width="520" height="520"><figcaption><b>Use</b>Ghost, arrow, label</figcaption></figure>
-    <figure><img src="img/pattern-remove.webp" alt="Remove pattern: a part detaches with a label" loading="lazy" width="520" height="520"><figcaption><b>Remove</b>Ghost, label</figcaption></figure>
-    <figure><img src="img/pattern-activate.webp" alt="Activate pattern: a switch with its current state shown" loading="lazy" width="520" height="520"><figcaption><b>Activate</b>New pattern</figcaption></figure>
-    <figure><img src="img/pattern-trajectory.webp" alt="Trajectory pattern: a curved line guides a continuous movement" loading="lazy" width="512" height="512"><figcaption><b>Trajectory</b>New pattern</figcaption></figure>
-    <figure><img src="img/pattern-question.webp" alt="Question pattern: a question with two answer options" loading="lazy" width="520" height="520"><figcaption><b>Question</b>New pattern</figcaption></figure>
-    <figure><img src="img/pattern-choice.webp" alt="Choice pattern: the trainee chooses between two paths" loading="lazy" width="520" height="520"><figcaption><b>Choice</b>New pattern</figcaption></figure>
-  </div>
-  <p style="font-size:.84rem;color:var(--muted)">Each action in a procedure comes with its own set of visual cues, the same in every scenario.</p>
-
-  <div class="out">
-    <div><b>1 day to 2 minutes</b><span>Time to set up the feedback for one step, compared with scripting it by hand.</span></div>
-    <div><b>150 lines to 0</b><span>Lines of code an author needs to write.</span></div>
-    <div><b>Reusable</b><span>The same feedback profiles work across scenarios.</span></div>
-  </div>
-</article>
-
-<article id="vrui">
-  <span class="num">Case study 07</span>
-  <h2>UI in VR: session analytics, replay and the authoring panel</h2>
-  <ul class="meta">
-    <li><b>Role</b> Product designer</li>
-    <li><b>Platform</b> VR headsets and the Unity editor</li>
-    <li><b>Product</b> VR training SDK</li>
-  </ul>
-
-  <h3>The problem</h3>
-  <p>A trainee finishes a simulated operation with a headset on, so the results have to be read in VR, at arm's length, with a controller instead of a mouse. On the other side, the people who build simulations needed one place inside Unity to set what gets measured, how it is scored and what counts as an error, without writing code for each case.</p>
-
-  <h3>What I did</h3>
-  <ul class="pts">
-    <li>Designed the in-headset session report, with the total score and time always visible and tabs for events, errors, objectives and a per-action report.</li>
-    <li>Used large type, high contrast and a coloured outline and score bar for weak actions, so a trainee sees what to practise again at a glance.</li>
-    <li>Designed the end-of-operation panel with restart and exit, and the replay flow with playback speed for watching a recorded session again.</li>
-    <li>Designed the authoring panel in the Unity editor, from getting started and project analytics to error rules and the AI Assistant that writes code for simulation actions.</li>
-  </ul>
-
-  <h3>In the headset</h3>
-  <div class="gallery shots">
-    <figure><a href="img/vrui-report.webp" target="_blank" rel="noopener"><img src="img/vrui-report.webp" alt="Session overview in VR with total score, tabs and a score per action" loading="lazy" width="1600" height="1000"></a><figcaption><b>Session report</b>Score per action, weak ones outlined</figcaption></figure>
-    <figure><a href="img/vrui-error.webp" target="_blank" rel="noopener"><img src="img/vrui-error.webp" alt="Error list in VR with the details of the selected error" loading="lazy" width="1600" height="1000"></a><figcaption><b>Error details</b>Pick an error to see what went wrong</figcaption></figure>
-    <figure><a href="img/vrui-end.webp" target="_blank" rel="noopener"><img src="img/vrui-end.webp" alt="End of operation panel in VR with the event list, restart and exit" loading="lazy" width="1600" height="1000"></a><figcaption><b>End of operation</b>Review, then restart or exit</figcaption></figure>
-    <figure><a href="img/vrui-replay.webp" target="_blank" rel="noopener"><img src="img/vrui-replay.webp" alt="Recording list in VR with a replay button" loading="lazy" width="1600" height="1000"></a><figcaption><b>Replay</b>Watch a recorded session again</figcaption></figure>
-  </div>
-
-  <h3>In the Unity editor</h3>
-  <div class="gallery shots">
-    <figure><a href="img/panel-start.webp" target="_blank" rel="noopener"><img src="img/panel-start.webp" alt="Getting started page of the authoring panel in the Unity editor" loading="lazy" width="1600" height="1000"></a><figcaption><b>Getting started</b>First steps for a new project</figcaption></figure>
-    <figure><a href="img/panel-jaria.webp" target="_blank" rel="noopener"><img src="img/panel-jaria.webp" alt="The AI Assistant answering with code for a tool action" loading="lazy" width="1600" height="1000"></a><figcaption><b>AI Assistant</b>Writes the code for simulation actions</figcaption></figure>
-    <figure><a href="img/panel-objectives.webp" target="_blank" rel="noopener"><img src="img/panel-objectives.webp" alt="Project analytics, choosing an objective type" loading="lazy" width="1600" height="1000"></a><figcaption><b>Objectives</b>Set what the trainee must achieve</figcaption></figure>
-    <figure><a href="img/panel-errors.webp" target="_blank" rel="noopener"><img src="img/panel-errors.webp" alt="Adding a new error rule for an action" loading="lazy" width="1600" height="1000"></a><figcaption><b>Error rules</b>Define errors without writing code</figcaption></figure>
-  </div>
-  <p style="font-size:.84rem;color:var(--muted)">A 2026 visual refresh of the shipped screens, redrawn for this portfolio with example data. The layout and flows are the ones in the product.</p>
-
-  <div class="out">
-    <div><b>Readable in VR</b><span>Large type and colour cues work at headset distance.</span></div>
-    <div><b>No code</b><span>Authors set scoring, objectives and errors in the panel.</span></div>
-    <div><b>AI built in</b><span>The AI Assistant answers questions and writes action code inside Unity.</span></div>
-  </div>
-</article>
-
-<article id="more">
-  <span class="num">More work</span>
-  <h2>Website, dashboards, design proposals and video</h2>
-  <p>Alongside the products I design and build the company website, set up the reporting the team uses every week, prototype interfaces and produce video for our channels. Most of these pieces are public, so you can open them as they are.</p>
-
-  <h3>The company website</h3>
-  <div class="work">
-    <a href="https://oramavr.com/" target="_blank" rel="noopener"><img src="img/work-web-home.webp" alt="The oramavr.com homepage" loading="lazy" width="1200" height="750"><span><b>oramavr.com</b>Designed, built and maintained in HTML, CSS and JavaScript</span></a>
-    <a href="https://oramavr.com/vtc" target="_blank" rel="noopener"><img src="img/work-web-vtc.webp" alt="The Virtual Training Center product page" loading="lazy" width="1200" height="750"><span><b>Product pages</b>One page per product, written and designed for clinical buyers</span></a>
-    <a href="https://oramavr.com/vtc-pricing" target="_blank" rel="noopener"><img src="img/work-web-pricing.webp" alt="The VTC pricing guide with a currency switch" loading="lazy" width="1200" height="750"><span><b>Pricing guide</b>Interactive prices in three currencies for the 2026 pricing launch</span></a>
-  </div>
-
-  <h3>Reporting dashboards</h3>
-  <div class="work">
-    <a href="img/work-dashboard.webp" target="_blank" rel="noopener"><img src="img/work-dashboard.webp" alt="A website traffic dashboard with sessions, sources and channels, shown with demo data" loading="lazy" width="1200" height="658"><span><b>Website traffic dashboard</b>Fed by a daily Google Analytics 4 export I automated in Python. Shown with demo data.</span></a>
-    <a href="https://oramavr.com/sim-publisher-revenue?price=2000&amp;inst=100&amp;growth=25&amp;sub=150000" target="_blank" rel="noopener"><img src="img/work-publisher.webp" alt="An interactive revenue calculator for simulation publishers, with a yearly chart" loading="lazy" width="1200" height="750"><span><b>Publisher revenue calculator</b>Interactive page where partners see what publishing a simulation could earn them, and when it covers their own subscription</span></a>
-  </div>
-
-  <h3>Design proposals</h3>
-  <p>I turn a design idea into an interactive proposal the team can click through: real states, before and after views, and the exact colours and sizes engineering needs to build it. Both proposals below are for VR training screens.</p>
-  <div class="work">
-    <a href="img/claude-monitor.webp" target="_blank" rel="noopener"><img src="img/claude-monitor.webp" alt="Before and after of an in-headset operation progress panel" loading="lazy" width="1600" height="1000"><span><b>Action monitor refresh</b>Before and after of the in-headset progress panel, with every state and the build tokens</span></a>
-    <a href="img/claude-vrkit-1.webp" target="_blank" rel="noopener"><img src="img/claude-vrkit-1.webp" alt="Welcome menu and a step card for a VR training course" loading="lazy" width="1600" height="1000"><span><b>VR training UI kit</b>Eleven VR screens in English and German, from the welcome menu to the AI Assistant chat</span></a>
-    <a href="img/claude-vrkit-2.webp" target="_blank" rel="noopener"><img src="img/claude-vrkit-2.webp" alt="Patient checklist and a multiple-choice question in VR" loading="lazy" width="1600" height="1000"><span><b>Checklists and questions</b>Interactive states for the patient check and the in-headset quiz</span></a>
-  </div>
-
-  <h3>Video</h3>
-  <div class="work">
-    <a class="vid" href="https://www.youtube.com/watch?v=zusPx0gyXUE" target="_blank" rel="noopener"><img src="img/work-yt-zusPx0gyXUE.webp" alt="ORamaVR in 30 seconds, video thumbnail" loading="lazy" width="480" height="360"><span><b>ORamaVR in 30 seconds</b>Company video on YouTube</span></a>
-    <a class="vid" href="https://www.youtube.com/watch?v=CRpzf1ODJro" target="_blank" rel="noopener"><img src="img/work-yt-CRpzf1ODJro.webp" alt="Platform overview video thumbnail" loading="lazy" width="480" height="360"><span><b>Platform overview</b>Company video on YouTube</span></a>
   </div>
 </article>
 
