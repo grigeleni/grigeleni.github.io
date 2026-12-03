@@ -19,12 +19,13 @@ body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 'Source Sans 
 a{color:var(--accent);text-decoration-color:var(--powder);text-underline-offset:3px}
 .wrap{max-width:860px;margin:0 auto;padding:0 20px}
 .bar{position:sticky;top:0;z-index:5;background:rgba(251,248,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;min-height:56px;padding-top:8px;padding-bottom:8px}
 .bar .me{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--text);text-decoration:none}
 .bar .me img{width:30px;height:30px;border-radius:50%;object-fit:cover}
-.bar nav a{color:var(--muted);font-size:.9rem;padding:6px 10px;border-radius:8px;text-decoration:none}
-.bar nav a:hover{background:var(--soft);color:var(--text)}
-.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--rose);margin:48px 0 8px}
+.bar nav a{color:var(--muted);font-size:.92rem;padding:0;text-decoration:none}
+.bar nav a:hover{color:var(--text)}
+.bar nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+.eyebrow{font-size:.92rem;font-weight:600;color:var(--muted);margin:48px 0 8px}
 h1{font-family:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:600;font-size:2.2rem;line-height:1.15;margin:0 0 12px}
 h2{font-family:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:600;font-size:1.2rem;margin:0 0 12px}
 .lead{font-size:1.08rem;margin:0 0 10px}
@@ -52,9 +53,9 @@ td{padding:8px;border-bottom:1px solid #f3eee5} td.num{font-variant-numeric:tabu
 .scroll{max-height:420px;overflow:auto}
 .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:10px;margin:6px 0 14px}
 .flow div{padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:.88rem}
-.flow div b{display:block} .flow .arr{border:0;background:none;padding:0;color:var(--rose);font-size:1.2rem}
+.flow div b{display:block} .flow .arr{border:0;background:none;padding:0;color:var(--muted);font-size:1.2rem}
 .flow .pub{background:#f2f8f4;border-color:#cfe6d9} .flow .priv{background:repeating-linear-gradient(-45deg,#fff 0 10px,#f7f2e8 10px 20px)}
-.hand{font-family:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--rose);font-size:1.2rem}
+.hand{font-family:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;font-style:italic;color:var(--muted);font-size:1rem}
 ul.rules{margin:0;padding-left:20px} ul.rules li{margin-bottom:5px}
 footer{color:var(--muted);font-size:.85rem;padding:28px 0 40px}
 @media (max-width:700px){.tiles{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow .arr{transform:rotate(90deg);text-align:center}.mrow{grid-template-columns:120px 1fr 24px}h1{font-size:1.8rem}.bar nav a.hide-m{display:none}}
@@ -63,7 +64,7 @@ footer{color:var(--muted);font-size:.85rem;padding:28px 0 40px}
 <body>
 <div class="bar"><div class="wrap">
   <a class="me" href="index.html"><img src="photo.jpg" alt="">Eleni Grigoriou</a>
-  <nav><a href="agents.html" class="hide-m">Agents</a><a href="portfolio.html">Portfolio</a><a href="index.html">CV</a></nav>
+  <nav><a href="index.html">Profile</a><a href="portfolio.html">Portfolio</a><a href="agents.html">AI agents</a><a href="index.html#contact">Contact</a></nav>
 </div></div>
 <main class="wrap">
   <p class="eyebrow">Live side project</p>

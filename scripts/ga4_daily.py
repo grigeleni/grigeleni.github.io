@@ -115,11 +115,12 @@ def render(d: dict, today: dt.date) -> str:
 a{{color:var(--accent);text-decoration-color:var(--powder);text-underline-offset:3px}}
 .wrap{{max-width:860px;margin:0 auto;padding:0 20px}}
 .bar{{position:sticky;top:0;z-index:5;background:rgba(251,248,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}}
-.bar .wrap{{display:flex;align-items:center;justify-content:space-between;height:56px}}
+.bar .wrap{{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;min-height:56px;padding-top:8px;padding-bottom:8px}}
 .bar .me{{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--text);text-decoration:none}}
 .bar .me img{{width:30px;height:30px;border-radius:50%;object-fit:cover}}
-.bar nav a{{color:var(--muted);font-size:.9rem;padding:6px 10px;border-radius:8px;text-decoration:none}}
-.eyebrow{{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--rose);margin:48px 0 8px}}
+.bar nav a{{color:var(--muted);font-size:.92rem;padding:0;text-decoration:none}}
+.bar nav{{display:flex;flex-wrap:wrap;gap:4px 20px}}
+.eyebrow{{font-size:.92rem;font-weight:600;color:var(--muted);margin:48px 0 8px}}
 h1{{font-family:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:600;font-size:2.2rem;line-height:1.15;margin:0 0 12px}}
 h2{{font-family:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:600;font-size:1.2rem;margin:0 0 12px}}
 .live{{display:inline-flex;align-items:center;gap:7px;font-size:.84rem;color:var(--muted);margin:4px 0 22px}}
@@ -139,7 +140,7 @@ footer{{color:var(--muted);font-size:.85rem;padding:28px 0 40px}}
 @media (max-width:700px){{.tiles{{grid-template-columns:1fr 1fr}}.grid{{grid-template-columns:1fr}}h1{{font-size:1.8rem}}.mrow{{grid-template-columns:110px 1fr 36px}}}}
 </style></head><body>
 <div class="bar"><div class="wrap"><a class="me" href="index.html"><img src="photo.jpg" alt="">Eleni Grigoriou</a>
-<nav><a href="agents.html">Agents</a><a href="portfolio.html">Portfolio</a><a href="index.html">CV</a></nav></div></div>
+<nav><a href="index.html">Profile</a><a href="portfolio.html">Portfolio</a><a href="agents.html">AI agents</a><a href="index.html#contact">Contact</a></nav></div></div>
 <main class="wrap">
 <p class="eyebrow">Live side project</p>
 <h1>Who visits this site</h1>
