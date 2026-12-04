@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-03T11:10:45Z",
+ "fetched": "2026-12-04T05:53:10Z",
  "daily": [
   [
    "20261201",
@@ -12,33 +12,44 @@
    2.0,
    3.0,
    17.0
+  ],
+  [
+   "20261203",
+   2.0,
+   6.0,
+   25.0
   ]
  ],
  "pages": [
   [
    "/monogram.html",
-   11.0,
+   15.0,
+   3.0
+  ],
+  [
+   "/agents.html",
+   13.0,
    2.0
   ],
   [
    "/agent-monitor.html",
-   8.0,
-   2.0
-  ],
-  [
-   "/agents.html",
-   8.0,
+   11.0,
    2.0
   ],
   [
    "/index.html",
+   11.0,
+   1.0
+  ],
+  [
+   "/portfolio.html",
    7.0,
    1.0
   ],
   [
    "/",
-   4.0,
-   2.0
+   6.0,
+   3.0
   ],
   [
    "/job-search.html",
@@ -46,7 +57,7 @@
    3.0
   ],
   [
-   "/portfolio.html",
+   "/traffic.html",
    2.0,
    1.0
   ]
@@ -54,7 +65,7 @@
  "sources": [
   [
    "Direct",
-   5.0
+   12.0
   ],
   [
    "Unassigned",
@@ -64,7 +75,7 @@
  "countries": [
   [
    "Switzerland",
-   2.0
+   3.0
   ],
   [
    "(not set)",
