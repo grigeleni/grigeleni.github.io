@@ -1,12 +1,6 @@
 {
- "fetched": "2026-12-29T13:28:14Z",
+ "fetched": "2026-12-30T12:46:50Z",
  "daily": [
-  [
-   "20261201",
-   3.0,
-   3.0,
-   27.0
-  ],
   [
    "20261202",
    2.0,
@@ -46,60 +40,56 @@
  ],
  "pages": [
   [
-   "/monogram.html",
-   15.0,
-   3.0
-  ],
-  [
-   "/agents.html",
-   13.0,
-   2.0
-  ],
-  [
    "/agent-monitor.html",
    12.0,
    2.0
   ],
   [
-   "/index.html",
-   11.0,
-   1.0
+   "/agents.html",
+   9.0,
+   2.0
   ],
   [
    "/",
-   10.0,
-   4.0
+   8.0,
+   3.0
+  ],
+  [
+   "/monogram.html",
+   6.0,
+   2.0
   ],
   [
    "/portfolio.html",
-   7.0,
+   5.0,
    1.0
   ],
   [
-   "/job-search.html",
+   "/index.html",
    4.0,
-   3.0
+   1.0
   ],
   [
    "/traffic.html",
    2.0,
+   1.0
+  ],
+  [
+   "/job-search.html",
+   1.0,
    1.0
   ]
  ],
  "sources": [
   [
    "Direct",
-   17.0
+   14.0
   ]
  ],
  "countries": [
   [
    "Switzerland",
-   3.0
-  ],
-  [
-   "(not set)",
-   1.0
+   2.0
   ],
   [
    "Greece",
