@@ -1,12 +1,6 @@
 {
- "fetched": "2026-12-30T12:46:50Z",
+ "fetched": "2026-12-31T13:01:19Z",
  "daily": [
-  [
-   "20261202",
-   2.0,
-   3.0,
-   17.0
-  ],
   [
    "20261203",
    2.0,
@@ -40,28 +34,23 @@
  ],
  "pages": [
   [
-   "/agent-monitor.html",
-   12.0,
-   2.0
-  ],
-  [
-   "/agents.html",
-   9.0,
-   2.0
-  ],
-  [
    "/",
-   8.0,
+   6.0,
    3.0
   ],
   [
-   "/monogram.html",
-   6.0,
-   2.0
+   "/agents.html",
+   5.0,
+   1.0
   ],
   [
    "/portfolio.html",
    5.0,
+   1.0
+  ],
+  [
+   "/agent-monitor.html",
+   4.0,
    1.0
   ],
   [
@@ -70,20 +59,20 @@
    1.0
   ],
   [
-   "/traffic.html",
-   2.0,
-   1.0
+   "/monogram.html",
+   4.0,
+   2.0
   ],
   [
-   "/job-search.html",
-   1.0,
+   "/traffic.html",
+   2.0,
    1.0
   ]
  ],
  "sources": [
   [
    "Direct",
-   14.0
+   11.0
   ]
  ],
  "countries": [
@@ -93,10 +82,6 @@
   ],
   [
    "Greece",
-   1.0
-  ],
-  [
-   "United Kingdom",
    1.0
   ],
   [
